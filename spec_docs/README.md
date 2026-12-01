@@ -84,6 +84,14 @@ The skill reads this when filling `<slug>.contracts.md` and `<slug>.ui.md`.
 - **Errors:** Thrown `Error` caught at the app shell (no Result/Ok union in v1)
 - **i18n:** none
 
+### SCM (bootstrap)
+
+Until `bootstrap-project` squash-merges into `main` (`see` bootstrap-project `D11 (remote and branch)`):
+
+- Public GitHub `origin` is required before Cloud Agents / implementation.
+- Work on branch `bootstrap-project`; keep `main` nearly empty (minimal placeholder only).
+- Land the finished feature with a squash-merge into `main`.
+
 ### Documenting changes
 
 - **Policy:** always when behaviour changes

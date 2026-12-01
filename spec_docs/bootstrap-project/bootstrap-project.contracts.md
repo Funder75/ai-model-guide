@@ -18,7 +18,7 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this 
 | ----- | ------ | -------- | ---------- |
 | types | Guide catalog, work types, options; `NonEmptyArray` | `src/features/guide-data/types.ts` | no (source in git) |
 | data | Authoritative `guideData` export (`as const` + `satisfies`) | `src/features/guide-data/guide-data.ts` | no (source in git) |
-| decide | Priority order builder + selection | `src/features/decide/` | no |
+| decide | Selection + Priority order (one composable) | `src/features/decide/use-decide.ts` | no |
 | price-vs-rank | Value score + filter/sort state | `src/features/price-vs-rank/` | no |
 | shell | Page chrome / help | `src/features/shell/` | no |
 
@@ -28,7 +28,7 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this 
 
 **Lands in:** `src/features/guide-data/types.ts` — new; authoritative values in `src/features/guide-data/guide-data.ts`
 
-Root static payload the site statically imports (`see D3 (static data)`, `D6 (typed guide data)`). Shape mirrors the workbook catalog, cleaned for the public site (no Cursor-only host APIs).
+Root static payload the site statically imports (`see D3 (static data)`, `D6 (typed guide data)`). Shape is cleaned from [`workbook-reference.canvas.tsx`](./workbook-reference.canvas.tsx) for the public Cursor guide (no Canvas host APIs; no `assumptions` / `reasoning` / `skillGuide` — `see D9 (no rationale panel)`, `D10 (workbook reference)`).
 
 **Authoring order:** define `models` first as `as const`, derive `ModelId = keyof typeof models`, then type `rankOrder`, option `model`, and the rest of `guideData` against that union. Export with `satisfies` so typecheck/build fails on incomplete or bad refs (allowed `satisfies` exception for literal inference — `see D6 (typed guide data)`, `D7 (smart-home conventions)`).
 
@@ -48,14 +48,15 @@ Root static payload the site statically imports (`see D3 (static data)`, `D6 (ty
 export type NonEmptyArray<T> = [T, ...T[]];
 
 /**
- * Derived in guide-data.ts as `keyof typeof models` after the catalog is defined.
- * Do not widen to plain `string` in authored data.
+ * ModelId is NOT `string`. In guide-data.ts, after the catalog:
+ *   const models = { … } as const;
+ *   export type ModelId = keyof typeof models;
  */
-export type ModelId = string;
 
 export type PoolId = "incl" | "other";
 export type ValueBasis = "intel" | "coding" | "arena";
 export type PageId = "decide" | "rank";
+export type PriorityAction = "Pin" | "Auto";
 
 /**
  * Site-level prose blurbs (not model-keyed). Replaces workbook one-offs like
@@ -93,7 +94,7 @@ Maintainer-authored site blurbs shared across pages. Keep these as prose: they a
 
 **Lands in:** `src/features/guide-data/types.ts` — new
 
-One model in the catalog. Display strings and numeric fields are both stored so the table can sort without parsing labels. **Identity is the `models` map key** — rows do not carry a separate authoritative `id` that must be assert-checked against the key (`see D6 (typed guide data)`). Callers that need an id pair it from `Object.entries(models)`.
+One model in the catalog. **Store sortable numerics** (`intelNum`, `codingNum`, `arenaNum`, `taskCostNum`, list `input` / `output`). Format AA Intel / Coding / Arena / $/task **display cells** in a small helper (do not duplicate parallel display strings that can drift). Keep `priceLabel` only when list $/1M does not apply (e.g. `incl. pool`). **Identity is the `models` map key** — rows do not carry a separate authoritative `id` (`see D6 (typed guide data)`). Callers that need an id pair it from `Object.entries(models)`.
 
 | Field | Type | Required | Validation | Source |
 | ----- | ---- | -------- | ---------- | ------ |
@@ -105,10 +106,6 @@ One model in the catalog. Display strings and numeric fields are both stored so 
 | `hasEffort` | `boolean` | yes | — | maintainer |
 | `maxEffort` | `string` | no | — (e.g. `high`) | maintainer |
 | `skip` | `boolean` | yes | — | maintainer |
-| `aaIntel` | `string` | yes | — | maintainer |
-| `codingAgent` | `string` | yes | — | maintainer |
-| `arenaText` | `string` | yes | — | maintainer |
-| `aaTaskCost` | `string` | yes | — | maintainer |
 | `valueRole` | `string` | yes | — | maintainer |
 | `intelNum` | `number \| null` | yes | — | maintainer |
 | `codingNum` | `number \| null` | yes | — | maintainer |
@@ -116,13 +113,13 @@ One model in the catalog. Display strings and numeric fields are both stored so 
 | `taskCostNum` | `number \| null` | yes | — | maintainer |
 | `note` | `string` | no | — | maintainer |
 
-> **Agent — Preserve:** Do not treat stored `valueScore` on a row as authoritative. Value is always derived via `getValueScore` (`see R3 (value score)`).
+> **Agent — Preserve:** Do not treat stored `valueScore` on a row as authoritative. Value is always derived via `getValueScore` (`see R3 (value score)`). Do not reintroduce workbook parallel score strings (`aaIntel`, `codingAgent`, `arenaText`, `aaTaskCost`) on the row.
 
 ### `WorkType` / `Task` / `PriorityOption`
 
 **Lands in:** `src/features/guide-data/types.ts` — new
 
-Decide tree. Workbook `steps` plus any escalate follow-on become a flat `options` list for the public site (`see R2 (priority order)`).
+Decide tree. Workbook snapshot `steps` plus any escalate follow-on become a flat `options` list; each option authors `pros` and `cons` (`see R2 (priority order)`, `D8 (priority pros cons)`, `D10 (workbook reference)`).
 
 | Field | Type | Required | Validation | Source |
 | ----- | ---- | -------- | ---------- | ------ |
@@ -137,10 +134,11 @@ Decide tree. Workbook `steps` plus any escalate follow-on become a flat `options
 | `Task.options` | `NonEmptyArray<PriorityOption>` | yes | ≥1 (empty fails typecheck — critical data bug, not empty UI) | maintainer |
 | `Task.skills` | `SkillSuggestion[]` | yes | — (may be empty) | maintainer |
 | `PriorityOption.model` | `ModelId` | yes | catalog key (`keyof typeof models`) | maintainer |
-| `PriorityOption.effort` | `string` | yes | — | maintainer |
-| `PriorityOption.action` | `string` | yes | — (e.g. `Pin`) | maintainer |
+| `PriorityOption.effort` | `string \| null` | yes | — (null when no effort control) | maintainer |
+| `PriorityOption.action` | `PriorityAction` | yes | `Pin` \| `Auto` | maintainer |
 | `PriorityOption.suffix` | `string` | no | — | maintainer |
-| `PriorityOption.reason` | `string` | no | — (former escalate reason) | maintainer |
+| `PriorityOption.pros` | `string` | yes | — | maintainer |
+| `PriorityOption.cons` | `string` | yes | — | maintainer |
 
 ```ts
 export interface EffortRow {
@@ -158,10 +156,11 @@ export interface SkillSuggestion {
 
 export interface PriorityOption {
   model: ModelId;
-  effort: string;
-  action: string;
+  effort: string | null;
+  action: PriorityAction;
   suffix?: string;
-  reason?: string;
+  pros: string;
+  cons: string;
 }
 
 export interface Task {
@@ -197,10 +196,11 @@ Header tooltip copy for Price vs rank (`see` J1).
 
 | Name | Lands in | Validates | Mutates |
 | ---- | -------- | --------- | ------- |
-| `buildPriorityOrder` | `src/features/decide/build-priority-order.ts` | R2 (priority order) | none |
+| `buildPriorityOrder` | `src/features/decide/use-decide.ts` (pure helper in-file or exported) | R2 (priority order) | none |
 | `getValueScore` | `src/features/price-vs-rank/value-score.ts` | R3 (value score) | none |
-| `selectWorkType` | `src/features/decide/use-decide-selection.ts` | R1 (always selected) | selection state |
-| `setPreferIncluded` | `src/features/decide/use-decide-selection.ts` | R2 (priority order) | prefer flag |
+| `formatScoreCell` | `src/features/guide-data/format-score.ts` | ModelRow nums → display | none |
+| `selectWorkType` | `src/features/decide/use-decide.ts` | R1 (always selected) | selection state |
+| `setPreferIncluded` | `src/features/decide/use-decide.ts` | R2 (priority order) | prefer flag |
 | `setPoolFilter` | `src/features/price-vs-rank/use-price-vs-rank.ts` | R4 (pool dim) | filter state |
 | `setShowSkip` | `src/features/price-vs-rank/use-price-vs-rank.ts` | R5 (skip list) | skip flag |
 | `setValueBasis` | `src/features/price-vs-rank/use-price-vs-rank.ts` | R3 (value score) | basis + sort |
@@ -218,6 +218,12 @@ Header tooltip copy for Price vs rank (`see` J1).
 | `basis` | `ValueBasis` | yes | enum | UI |
 
 **Side effects:** none. Returns `number | null` per `R3 (value score)`.
+
+### `formatScoreCell`
+
+**Payload** (binding): a `number | null` (and optional style for `$` / em dash).
+
+**Side effects:** none. Returns the table display string for AA Intel, Coding, Arena, or $/task from the stored numeric — never a separately authored parallel string on `ModelRow`.
 
 ## External contracts
 
@@ -243,7 +249,7 @@ Header tooltip copy for Price vs rank (`see` J1).
 | ----- | ----- | ---- | ------- | ---------- | ---------- |
 | `GuideData` | `src/features/guide-data/` › `guideData` | static import (bundled) | rebuild / full page reload of new artifact | — | no (bundled) |
 | `page` | `src/features/shell/` | default `decide` | tab control | — | no |
-| work type / task / prefer | `src/features/decide/use-decide-selection.ts` | first type/task; prefer off | user controls | work-type change resets task | no |
+| work type / task / prefer | `src/features/decide/use-decide.ts` | first type/task; prefer off | user controls | work-type change resets task | no |
 | pool / skip / basis / sort | `src/features/price-vs-rank/use-price-vs-rank.ts` | all · skip off · intel · Value ↓ | user controls | basis change forces Value ↓ | no |
 | master collapsed | Decide layout | expanded | collapse control | — | no |
 | help slideover open | `src/features/shell/` | closed | `?` control | — | no |

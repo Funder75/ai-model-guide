@@ -16,9 +16,9 @@
 		and Value basis; UToggle or UButton for Show skip list; UTable
 		(https://ui.nuxt.com/docs/components/table) with sticky header + TanStack column sorting
 		via header clicks only (no Sort-by strip); UTooltip on each column header for “what this
-		column means” (workbook COLUMN_HELP). No visitor empty/error or load chrome — data is
-		typed TS modules statically imported; broken refs fail typecheck/build (see D5, D6). Demo numbers from
-		workbook static data.
+		column means” (columnHelp from workbook-reference.canvas.tsx). No visitor empty/error or
+		load chrome — data is typed TS modules statically imported; broken refs fail
+		typecheck/build (see D5, D6). Demo numbers from workbook-reference snapshot (D10).
 	</div>
 
 	<div class="wf-box" style="width: 92%">
@@ -200,7 +200,8 @@
 			blended list price (input + output÷3), with a $2 minimum on the denominator so
 			ultra-cheap models cannot runaway. Uses list price, not AA $/task.</div>
 		<div class="wf-muted">Same pattern for Pool, $/1M, AA Intel, Coding, Arena, $/task, Role
-			(workbook COLUMN_HELP). Click still sorts; hover/focus shows the hint.</div>
+			(columnHelp). Click still sorts; hover/focus shows the hint. Score cells format from
+			numeric fields (no parallel display strings on the row).</div>
 	</div>
 
 	<div class="wf-spacer"></div>

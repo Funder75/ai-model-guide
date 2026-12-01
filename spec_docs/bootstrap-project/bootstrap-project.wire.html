@@ -13,10 +13,11 @@
 		Advisory Chalk wire — Decide only (Layout A). Nuxt UI intent: UHeader + UNavigationMenu;
 		collapsible UDashboardSidebar / USidebar; USlideover for help; UToggleGroup for Best fit /
 		Prefer included; URadioGroup or nav list for exclusive Work type + Task; UCard title row =
-		rank + Pin model · effort (left) with list $/1M price right-aligned; UBadge pool + role
-		meta; pros/cons; UTable for effort; UCollapsible for “Why these model choices.” No visitor
-		empty/error or load chrome — guide data is typed TS modules statically imported; empty
-		Priority order / broken refs fail typecheck/build (see D5, D6). Price vs rank chrome tab — companion wire:
+		rank + Pin/Auto · effort (left) with list $/1M price right-aligned; UBadge pool + role
+		meta; authored pros/cons on each option; UTable for effort. No “Why these model choices”
+		panel (D9). No visitor empty/error or load chrome — guide data is typed TS modules
+		statically imported; empty Priority order / broken refs fail typecheck/build (see D5, D6).
+		Port source: workbook-reference.canvas.tsx (D10). Price vs rank chrome tab — companion wire:
 		bootstrap-project.price-vs-rank.wire.html.
 	</div>
 
@@ -155,12 +156,7 @@
 								<div class="wf-text">Load the runtime skill matching your repo.</div>
 							</div>
 						</div>
-
-						<div class="wf-spacer"></div>
-						<div class="wf-panel">
-							<div class="wf-panel-header">▾ Why these model choices</div>
-							<div class="wf-muted">Collapsible body (workbook reasoning blocks). Closed by default in product.</div>
-						</div>
+						<div class="wf-note">No “Why these model choices” panel in v1 (D9).</div>
 					</div>
 				</div>
 			</div>

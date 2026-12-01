@@ -13,27 +13,28 @@ epic: n/a
 
 - **What:** A public static site that helps people pick an AI model, tier, and effort from the model-selection workbook.
 - **Why:** The workbook only lives in Cursor today, so people outside that workflow cannot use it, and data updates are ad hoc.
+- **Bootstrap:** Public GitHub remote first (Cloud Agents need it); implement on `bootstrap-project` with `main` nearly empty until a squash-merge lands the finished feature (`see D11 (remote and branch)`).
 - **v1 includes:** `smart-home`-adapted Cursor rules/settings/Biome/TS first; Decide and Price vs rank on Vue + Vite + Nuxt UI under `src/features/`; static model data; OSS docs; GHA build and GitHub Pages deploy on `main`; an in-repo skill to refresh prices, ranks, and scores.
 - **v1 excludes:** Accounts, backend API, paid hosting beyond GitHub Pages, live Cursor billing sync, marketplace skill publish, and a native mobile app.
 
 ## Source
 
-> Chat create for a new open-source service in this empty repo. Product basis: personal Cursor skill `model-selection-workbook` (Decide + Price vs rank canvas). OSS shape inspired by `spec-skill-set`. CI/deploy, Cursor rules, VS Code settings, Biome/TS, and feature-folder conventions adapted from `smart-home` (`see D7 (smart-home conventions)`). Stack: Nuxt UI (not full Nuxt), TypeScript, Biome, Vite.
+> Chat create for a new open-source Cursor model guide in this repo. Product basis: Decide + Price vs rank from the workbook snapshot in this folder ([`workbook-reference.canvas.tsx`](./workbook-reference.canvas.tsx)). OSS shape inspired by `spec-skill-set`. CI/deploy, Cursor rules, VS Code settings, Biome/TS, and feature-folder conventions adapted from `smart-home` (`see D7 (smart-home conventions)`). Stack: Nuxt UI (not full Nuxt), TypeScript, Biome, Vite.
 
 ## Problem and current behaviour
 
-**In short:** Model advice is trapped in a Cursor Canvas. There is no public site, no repo tooling, and no repeatable way to refresh prices and ranks.
+**In short:** Model advice is trapped in a Cursor Canvas. There is no public site, incomplete app tooling, and no repeatable way to refresh prices and ranks in this repo.
 
 | Path | What it does today |
 | ---- | ------------------ |
-| (this repo) | Empty except `spec_docs/` bootstrap |
-| model-selection-workbook skill / canvas | Decide + Price vs rank beside chat only |
+| (this repo) | Conventions, Biome/TS, and `src/features/*` skeleton on `bootstrap-project`; `main` stays nearly empty until squash-merge; Vue + Vite + Nuxt UI app not bootstrapped yet |
+| [`workbook-reference.canvas.tsx`](./workbook-reference.canvas.tsx) | Snapshot of Decide + Price vs rank for porting (temporary; lives only with this spec folder) |
 | `spec-skill-set` (inspiration) | OSS README, LICENSE, CONTRIBUTING pattern |
 | `smart-home` (inspiration) | Biome, GHA on `main`, `.cursor/rules`, `.vscode`, feature folders, strict TS |
 
-- **Canvas only.** Visitors without Cursor cannot open the workbook.
-- **Manual updates.** Changing prices, ranks, or scores means editing the canvas by hand with no project skill here.
-- **No ship path.** This repo has no app, CI, Pages deploy, coding rules, or editor/TS/Biome project settings yet.
+- **Canvas only.** Visitors without Cursor cannot use the guide in a browser.
+- **Manual updates.** Changing prices, ranks, or scores still means editing canvas-shaped data by hand with no in-repo update skill.
+- **No ship path.** This repo has no runnable app, CI, or Pages deploy yet (conventions and feature-folder skeleton are already in place). Cloud Agents also need a GitHub remote before implementing (`see D11 (remote and branch)`).
 
 ## Goals and acceptance criteria
 
@@ -96,7 +97,7 @@ Goes wrong when:
 
 Covers: `G1 (public guide)`
 
-- **Layout regions:** Single header row (title · Decide / Price vs rank · Updated · `?`). Decide is master–detail: collapsible left master lists all work types and the tasks for the selected type (exactly one of each always selected); main detail shows **3rd-party model priority** (`Best fit first` | `Prefer included first` plus short helper copy), **Priority order** (short guidance blurb + numbered option cards: title row is Pin model · effort left with **list price** `$/1M in/out` or `incl. pool` right-aligned; pool badge + role meta; pros/cons — no separate “Escalate” label; the last row is just another option), **Effort for this work type** (Setting / When to use table), **Suggested skills for this task** (why + links), and collapsible **Why these model choices** (closed by default). Help is a slideover from `?` (“How to read this page”), not an inline callout. Price vs rank is a full-width Operate stack under the same chrome (default: All pools · skip hidden · Value (Intel) ↓): pool filter (`All pools` | `Included only` | `3rd-party only`; dims non-matching rows with a `·` prefix — does not hide them) + `Show skip list` (off by default; skip rows omitted until on); Value score basis (`Intel` | `Coding` | `Arena`) with short helper (Value = selected quality ÷ blended list $/1M with $2 min denom; changing basis resorts by Value ↓; overview is value-for-money, not an included-vs-3rd-party board); sticky **UTable** comparison (Model, Pool, $/1M, Value *(label reflects basis, e.g. Value (AA Intel))*, AA Intel, Coding, Arena, $/task, Role) sorted only by **column-header clicks** (active column shows ↑/↓); each header carries a **UTooltip** for column meaning (workbook COLUMN_HELP); sources blurb; page-specific help slideover. No Sort-by strip; no “What the columns mean” collapsible.
+- **Layout regions:** Single header row (title · Decide / Price vs rank · Updated · `?`). Decide is master–detail: collapsible left master lists all work types and the tasks for the selected type (exactly one of each always selected); main detail shows **3rd-party model priority** (`Best fit first` | `Prefer included first` plus short helper copy), **Priority order** (short guidance blurb + numbered option cards: title row is Pin/Auto · effort left with **list price** `$/1M in/out` or `incl. pool` right-aligned; pool badge + role meta; authored **pros** and **cons** — no separate “Escalate” label; the last row is just another option), **Effort for this work type** (Setting / When to use table), and **Suggested skills for this task** (why + links). No “Why these model choices” panel in v1 (`see D9 (no rationale panel)`). Help is a slideover from `?` (“How to read this page”), not an inline callout. Price vs rank is a full-width Operate stack under the same chrome (default: All pools · skip hidden · Value (Intel) ↓): pool filter (`All pools` | `Included only` | `3rd-party only`; dims non-matching rows with a `·` prefix — does not hide them) + `Show skip list` (off by default; skip rows omitted until on); Value score basis (`Intel` | `Coding` | `Arena`) with short helper (Value = selected quality ÷ blended list $/1M with $2 min denom; changing basis resorts by Value ↓; overview is value-for-money, not an included-vs-3rd-party board); sticky **UTable** comparison (Model, Pool, $/1M, Value *(label reflects basis, e.g. Value (AA Intel))*, AA Intel, Coding, Arena, $/task, Role) sorted only by **column-header clicks** (active column shows ↑/↓); each header carries a **UTooltip** for column meaning (`columnHelp`, ported from the workbook snapshot); sources blurb; page-specific help slideover. No Sort-by strip; no “What the columns mean” collapsible.
 - **Main interactions:** Select work type; select task; collapse/expand master; toggle Best fit first vs Prefer included first; open help slideover; switch Decide / Price vs rank in the header; on Price vs rank — change pool filter (dim, don’t hide), toggle skip list, change Value basis (resorts by Value ↓), sort by clicking column headers, hover/focus headers for column hints.
 - **Empty / error:** Out of scope for visitor UX. Data is in-repo typed TypeScript modules statically imported into the Vite bundle (`see D3 (static data)`, `D6 (typed guide data)`); there is no DB, network lookup, or runtime data load. Empty Priority order or broken refs is a critical bug that fails typecheck/build (`see D5 (no empty data UX)`), not a graceful empty/error or loading state to design in the wires.
 - **Glance vs control:** Decide glance is Priority order (effort + right-aligned price, pool, pros/cons), Effort, and Suggested skills; control is work-type/task selection, Best fit first / Prefer included first, sidebar collapse, and header nav/help. Price vs rank glance is the Value-sorted comparison table (plus sources); control is pool filter, skip toggle, Value basis, header-click sort, and header tooltips.
@@ -110,10 +111,10 @@ Covers: `G1 (public guide)`
 │ Task         │ Priority order (Pin·effort … $/1M right)  │
 │ (1 selected) │ Effort for this work type                 │
 │ [Collapse]   │ Suggested skills for this task            │
-│              │ Why these model choices (▾ closed def.)   │
 └──────────────┴───────────────────────────────────────────┘
   Collapse: master → thin vertical rail (expand icon only; selection kept).
   [?] → slideover: How to read this page (nav vs priority; toggle; effort/skills).
+  No “Why these model choices” panel (`see D9 (no rationale panel)`).
 
 Price vs rank (same header; full-width body — no sidebar):
 ┌──────────────────────────────────────────────────────────┐
@@ -154,8 +155,11 @@ Covers: `G2 (maintain data)`, `G3 (ship open)`
 
 ## Constraints
 
-- **Preserve:** n/a — greenfield repo (only `spec_docs/` exists today).
-- **Conventions source:** Adapt from the sibling `smart-home` repo (rules, `.vscode`, Biome, strict TS, feature folders) as Scaffold step zero — strip HA/monorepo/`Result`/Zod conflicts (`see D7 (smart-home conventions)`).
+- **Preserve:** Adapted Cursor rules, `.vscode/`, Biome, strict TS, and `src/features/*` skeleton already in-repo (`see D7 (smart-home conventions)`).
+- **Conventions source:** Adapt remaining Scaffold app bits from the sibling `smart-home` repo as needed — strip HA/monorepo/`Result`/Zod conflicts (`see D7 (smart-home conventions)`).
+- **Remote first:** A public GitHub `origin` remote MUST exist before implementation / Cloud Agents (`see D11 (remote and branch)`).
+- **Branch policy (bootstrap):** Keep `main` nearly empty until this feature is done. All bootstrap work (specs, conventions, app, CI) lives on `bootstrap-project`; land on `main` only via squash-merge when the feature is complete (`see D11 (remote and branch)`).
+- **Audience:** Public site for people choosing **Cursor** models (Pin/Auto, Included vs 3rd-party pools, suggested skills). Not a general multi-product model catalogue.
 - **i18n:** English only for v1 (`none` in Project conventions).
 - **Accessibility:** Basic usable HTML controls; do not invent a full WCAG program in v1.
 - **Security:** Public static site only; no secrets in the client bundle; no auth surface.
@@ -163,22 +167,22 @@ Covers: `G2 (maintain data)`, `G3 (ship open)`
 
 ## Notes
 
-- **Workbook origin.** Behaviour and copy intent come from the personal `model-selection-workbook` canvas (Decide + Price vs rank). This site is the public port, not a Cursor Canvas host.
+- **Workbook snapshot.** Port source of truth for behaviour and data shape is [`workbook-reference.canvas.tsx`](./workbook-reference.canvas.tsx) in this folder (`see D10 (workbook reference)`). Do not point implementers at a personal skill path. This site is the public port, not a Cursor Canvas host. Once the site works, the personal workbook can be dropped; this whole `spec_docs/bootstrap-project/` folder (including the snapshot) is expected to archive/delete after implementation, so the public app repo does not keep a long-lived local workbook pointer.
 - **Inspiration only.** `spec-skill-set` and `smart-home` are references for OSS docs, GHA, and conventions — not runtime dependencies. Core conventions already landed in-repo (adapted rules, `.vscode/`, Biome, strict `tsconfig`, pnpm, `src/features/*` skeleton per `D7 (smart-home conventions)`). Remaining Scaffold work is the Vue + Vite + Nuxt UI app, then CI/Pages and the update skill.
-- **Data ownership.** The update skill in this repo owns the site’s static data. Keeping the personal canvas in sync is outside this spec unless we add it later.
+- **Data ownership.** After port, the update skill and `src/features/guide-data/` own the site’s static data. Do not port workbook `assumptions`, `reasoning`, or `skillGuide` blocks into v1 site data (`see D9 (no rationale panel)`).
 
 ## Concerns
 
-- **Data drift.** If maintainers update only the personal canvas skill, the public site goes stale. If left: visitors see wrong prices. Touches `G2 (maintain data)`.
+- **Stale snapshot during bootstrap.** If authors refresh numbers only in an old personal canvas and not in guide-data (or this folder’s snapshot while still porting), the public site ships wrong prices. Touches `G2 (maintain data)`.
 ## Proposed solution
 
-**In short:** First adapt `smart-home` Cursor rules, VS Code settings, Biome, and TypeScript conventions into this single-package site (`see D7 (smart-home conventions)`), then bootstrap a Vue + Vite + Nuxt UI static app whose recommendations come from typed in-repo data statically imported into the bundle, then wire OSS docs, GitHub Actions, Pages deploy, and a maintainer skill around that data.
+**In short:** Create the public GitHub remote and keep bootstrap work on `bootstrap-project` with `main` nearly empty (`see D11 (remote and branch)`). Then adapt `smart-home` Cursor rules, VS Code settings, Biome, and TypeScript conventions into this single-package site (`see D7 (smart-home conventions)`), bootstrap a Vue + Vite + Nuxt UI static app whose recommendations come from typed in-repo data statically imported into the bundle, and wire OSS docs, GitHub Actions, Pages deploy, and a maintainer skill around that data. Squash-merge to `main` only when the feature is done.
 
 Ship Decide and Price vs rank as the two primary surfaces under `src/features/` (feature folders, not layer trees). Keep model catalogs, task trees, prices, ranks, and scores as typed TypeScript modules the app imports at build time — no JSON Schema, no runtime assert helper, no dynamic fetch or load handling (`see D6 (typed guide data)`). On every pull request and push to `main`, run Biome and build. On merge to `main`, deploy the build to GitHub Pages. Give maintainers an in-repo Cursor skill that knows which fields to change and how to verify.
 
 ### Capabilities (v1)
 
-- **Decide surface.** Work-type / task master–detail; Best fit first vs Prefer included first; Priority order with pros/cons (no Escalate label); effort table; suggested skills; collapsible rationale; help slideover.
+- **Decide surface.** Work-type / task master–detail; Best fit first vs Prefer included first; Priority order with authored pros/cons (no Escalate label); effort table; suggested skills; help slideover. No rationale essay panel (`see D9 (no rationale panel)`).
 - **Price vs rank surface.** Full-width comparison: pool filter (dim), skip-list toggle, Value score basis (Intel/Coding/Arena; resorts Value ↓), sticky UTable with header-click sort and header tooltips, sources blurb, page help slideover.
 - **Data update skill.** Guided edits to prices, ranks, scores, and the data updated stamp.
 - **CI and Pages.** Automated check on PR/`main` and deploy on merge to `main`.
@@ -197,10 +201,12 @@ Ship Decide and Price vs rank as the two primary surfaces under `src/features/` 
 
 ## Work split
 
-1. **Scaffold (conventions first).** Covers `G3 (ship open)`. Outcome: `smart-home` rules/settings/Biome/TS adapted into this repo (`see D7 (smart-home conventions)`), then a runnable Vue + Vite + Nuxt UI app with feature-folder skeleton under `src/features/`. Main surface: conventions + tooling. **Do not start Decide/Price UI until rules and project settings land.**
+0. **Remote and branch layout.** Covers process for Cloud Agents / `G3 (ship open)`. Outcome: public GitHub `origin` exists; `main` is nearly empty; all bootstrap work is on `bootstrap-project` ready for Cloud Agents. Squash-merge to `main` only after later steps finish (`see D11 (remote and branch)`). **Do not start Scaffold/UI until the remote and branch layout exist.**
+1. **Scaffold (conventions first).** Covers `G3 (ship open)`. Outcome: finish any remaining `D7 (smart-home conventions)` gaps, then a runnable Vue + Vite + Nuxt UI app on the existing `src/features/` skeleton. Main surface: conventions + tooling. **Do not start Decide/Price UI until the app boots on those conventions.**
 2. **Guide UI and data.** Covers `G1 (public guide)`. Outcome: Decide and Price vs rank work from complete statically imported typed data; broken catalogs fail typecheck/build (no visitor empty/error or load chrome). Main surface: UI and domain data under `src/features/`.
 3. **CI and Pages.** Covers `G3 (ship open)`. Outcome: GHA checks on PR/`main` and deploys the build to GitHub Pages on merge. Main surface: workflows.
 4. **Update skill.** Covers `G2 (maintain data)`. Outcome: In-repo skill documents and steers safe data refreshes. Main surface: skill + guide-data modules.
+5. **Land on main.** Squash-merge `bootstrap-project` into `main` when the feature is done so Pages/CI on `main` serve the finished site (`see D11 (remote and branch)`).
 
 ## Glossary
 
@@ -220,8 +226,8 @@ Ship Decide and Price vs rank as the two primary surfaces under `src/features/` 
 ### D2 (stack) — Vue + Vite + Nuxt UI (not full Nuxt), TypeScript, Biome
 
 - **Date:** 2026-12-01 · **Area:** tooling / UI
-- **Why:** Author-required stack; Nuxt UI docs and MCP cover components without a Nitro app.
-- **Rejected:** Full Nuxt/Nitro fullstack for v1.
+- **Why:** Author-required stack; Nuxt UI docs and MCP cover components without a Nitro app. Price vs rank uses Nuxt UI `UTable` (TanStack under the hood) for sticky header-click sort.
+- **Rejected:** Full Nuxt/Nitro fullstack for v1; Pinia or another global store; Zod / JSON Schema / runtime assert helpers for guide data; `vue-router` (shell `page` state only); adding `@tanstack/vue-table` outside what `UTable` already pulls; i18n libraries; other UI kits (e.g. PrimeVue).
 
 ### D3 (static data) — Recommendations come from in-repo static data statically imported into the build
 
@@ -261,6 +267,35 @@ Ship Decide and Price vs rank as the two primary surfaces under `src/features/` 
   - **Biome / TS:** Root `biome.json` for this package (double quotes; Tailwind CSS parser; no monorepo `services/**` includes). `tsconfig` uses strict options aligned with `smart-home`’s `tsconfig.base.json` plus DOM/Bundler settings suitable for Vue + Vite (as in `smart-tv-homescreen`’s app tsconfig).
   - **Structure:** Organize under `src/features/<concern>/` (advisory: `shell`, `decide`, `price-vs-rank`, `guide-data`); shallow depth; co-locate SFCs with their composables and pure helpers; kebab-case `.ts` module names; every new `.ts` file starts with a file-level `/** … */` responsibility header. Root stays thin (`main.ts`, `App.vue`, styles, env typings).
 
+### D8 (priority pros cons) — Each Priority option authors pros and cons
+
+- **Date:** 2026-12-01 · **Area:** data / UI
+- **Why:** Decide cards show Pros/Cons as product truth in J1 and the Decide wire. The workbook snapshot only had a single `reason`; the public site needs explicit fields so maintainers can author them.
+- **Rejected:** Inventing pros/cons in the UI with no data fields; keeping a leftover escalate `reason` field instead of pros/cons.
+
+### D9 (no rationale panel) — v1 omits “Why these model choices”
+
+- **Date:** 2026-12-01 · **Area:** UI / data
+- **Why:** The workbook’s global `reasoning` / `skillGuide` essays are private-plan voice and have no clean public home. Help slideover plus effort note and Priority pros/cons cover v1.
+- **Rejected:** Porting `DATA.reasoning` / `skillGuide` into `GuideData`; a closed-by-default rationale collapsible on Decide.
+
+### D10 (workbook reference) — Spec folder holds a temporary workbook snapshot for porting
+
+- **Date:** 2026-12-01 · **Area:** process / data
+- **Why:** Implementers need the Decide + Price vs rank source without citing a personal skill path that must not live in the public app. [`workbook-reference.canvas.tsx`](./workbook-reference.canvas.tsx) is that snapshot. After the site works, drop the personal workbook; archive/delete this spec folder (snapshot included) so the shipped repo does not keep a local workbook pointer.
+- **Rejected:** Pointing Source / Touched paths at a machine-local skill path; committing the snapshot into `src/` as a permanent public artifact.
+
+### D11 (remote and branch) — Public GitHub remote first; bootstrap on `bootstrap-project`; squash-merge to empty `main` when done
+
+- **Date:** 2026-12-01 · **Area:** process / SCM
+- **Why:** Cursor Cloud Agents need a GitHub remote before implementation. Keeping `main` nearly empty until this feature is complete avoids shipping half-finished bootstrap to the default branch / Pages path; a single squash-merge keeps `main` history readable.
+- **Rejected:** Implementing on `main` before the feature is done; delaying the GitHub remote until after Scaffold; merge commits (non-squash) for the bootstrap land.
+- **How (binding until land):**
+  - Create a **public** GitHub repo and set it as `origin` before Scaffold/UI work or Cloud Agent runs (`see D4 (pages access)`).
+  - Default branch `main` holds only a minimal placeholder (e.g. short README) — no app, workflows, or bootstrap payload.
+  - All bootstrap work (this spec folder, conventions, app, CI, skill) happens on branch `bootstrap-project`.
+  - When Work split steps 1–4 are done, squash-merge `bootstrap-project` into `main` (then enable/verify Pages from Actions on `main`).
+
 ## Technical notes (folded)
 
 ### UI
@@ -268,9 +303,9 @@ Ship Decide and Price vs rank as the two primary surfaces under `src/features/` 
 **In short:** Layout and interactions stay in J1 and the Chalk wires. This fold only names Nuxt UI landings and feature folders for implementers.
 
 - **Shell.** `src/App.vue` (thin) + `src/features/shell/` own header chrome: title, Decide / Price vs rank (`UTabs` or equivalent segmented control), `updated` stamp, and `?` → `USlideover` help. Cite [`./bootstrap-project.wire.html`](./bootstrap-project.wire.html) and [`./bootstrap-project.price-vs-rank.wire.html`](./bootstrap-project.price-vs-rank.wire.html) for layout.
-- **Decide.** Master–detail under `src/features/decide/` (advisory): collapsible master (`UCollapsible` / custom rail), priority option cards, effort table, skills list, closed-by-default rationale (`UCollapsible`); selection + priority builders co-located in the same feature folder.
-- **Price vs rank.** Under `src/features/price-vs-rank/`: `UTable` sticky comparison with header-click sort; each sortable header wrapped in `UTooltip` using `columnHelp`. Pool / skip / Value basis controls above the table — no Sort-by strip. Value scoring co-located here.
-- **Guide data.** Typed catalog modules under `src/features/guide-data/` (`see D6 (typed guide data)`).
+- **Decide.** Master–detail under `src/features/decide/` (advisory): collapsible master (`UCollapsible` / custom rail), priority option cards with `pros` / `cons`, effort table, skills list; selection and Priority order rebuild live in one composable (`use-decide.ts`). No rationale collapsible (`see D9 (no rationale panel)`).
+- **Price vs rank.** Under `src/features/price-vs-rank/`: `UTable` sticky comparison with header-click sort; each sortable header wrapped in `UTooltip` using `columnHelp`. Pool / skip / Value basis controls above the table — no Sort-by strip. Value scoring co-located here. Score cells format from numeric fields (`see` contracts `ModelRow`).
+- **Guide data.** Typed catalog modules under `src/features/guide-data/` (`see D6 (typed guide data)`). Port content from [`workbook-reference.canvas.tsx`](./workbook-reference.canvas.tsx), not from a personal skill path (`see D10 (workbook reference)`).
 - **i18n / a11y.** English only; basic usable controls (`see` Constraints). No visitor empty/error or load copy for Priority order or guide data (`see D5 (no empty data UX)`, `D6 (typed guide data)`).
 
 ### Conventions (Scaffold)
