@@ -1,6 +1,7 @@
 {
 	"name": "ai-model-guide",
 	"version": "0.0.1",
+	"homepage": "https://funder75.github.io/ai-model-guide/",
 	"private": true,
 	"type": "module",
 	"packageManager": "pnpm@11.1.1",

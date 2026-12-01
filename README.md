@@ -2,6 +2,8 @@
 
 Public static site that helps people pick a Cursor AI model, tier, and effort. Built with Vue, Vite, and Nuxt UI. Recommendations and comparison rows come only from typed modules under `src/features/guide-data/` that Vite bundles at build time — no fetch, secrets, or runtime data load.
 
+**Live site:** [https://funder75.github.io/ai-model-guide/](https://funder75.github.io/ai-model-guide/)
+
 ## Requirements
 
 - Node.js 22+
@@ -26,9 +28,9 @@ Maintainers edit `src/features/guide-data/guide-data.ts` and run `pnpm check` / 
 
 ## CI and GitHub Pages
 
-On pull requests and pushes to `main`, GitHub Actions runs `pnpm check:ci` and `pnpm build` (see [`.github/workflows/ci-pages.yml`](./.github/workflows/ci-pages.yml)). Pushes to `main` also upload the production `dist/` artifact (including `.nojekyll` from `public/`) and deploy via GitHub Pages from Actions.
+On pull requests and pushes to `main`, GitHub Actions runs `pnpm check:ci` and `pnpm build` (see [`.github/workflows/ci-pages.yml`](./.github/workflows/ci-pages.yml)). Pushes to `main` also upload the production `dist/` artifact (including `.nojekyll` from `public/`) and deploy via GitHub Pages from Actions to [https://funder75.github.io/ai-model-guide/](https://funder75.github.io/ai-model-guide/).
 
-Vite `base` is `/ai-model-guide/` for the project Pages URL. Guide ↔ Price vs rank is shell page state only (no history-mode router).
+Vite `base` is `/ai-model-guide/` for that project Pages URL. Guide ↔ Price vs rank is shell page state only (no history-mode router).
 
 ## Scripts
 
