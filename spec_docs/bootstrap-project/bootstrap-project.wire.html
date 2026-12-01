@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>bootstrap-project wireframe — Decide</title>
+	<link rel="stylesheet" href="https://unpkg.com/chalk-css@0.2.0/chalk.css" />
+</head>
+
+<body class="wf-screen">
+	<div class="wf-annotation">
+		Advisory Chalk wire — Decide only (Layout A). Nuxt UI intent: UHeader + UNavigationMenu;
+		collapsible UDashboardSidebar / USidebar; USlideover for help; UToggleGroup for Best fit /
+		Prefer included; URadioGroup or nav list for exclusive Work type + Task; UCard title row =
+		rank + Pin model · effort (left) with list $/1M price right-aligned; UBadge pool + role
+		meta; pros/cons; UTable for effort; UCollapsible for “Why these model choices.” No visitor
+		empty/error or load chrome — guide data is typed TS modules statically imported; empty
+		Priority order / broken refs fail typecheck/build (see D5, D6). Price vs rank chrome tab — companion wire:
+		bootstrap-project.price-vs-rank.wire.html.
+	</div>
+
+	<div class="wf-row" style="width: 100%">
+		<!-- DEFAULT: sidebar expanded -->
+		<div class="wf-col" style="width: 48%">
+			<div class="wf-h3">Default — master expanded</div>
+			<div class="wf-box">
+				<!-- One header line: title + views + updated + help -->
+				<div class="wf-row" style="align-items: center; gap: 8px; width: 100%; flex-wrap: wrap">
+					<div class="wf-h1" style="margin: 0">AI model guide</div>
+					<div class="wf-tab active">Decide</div>
+					<div class="wf-tab">Price vs rank</div>
+					<div class="wf-muted" style="margin-left: auto">Updated 2026-12-01</div>
+					<div class="wf-btn wf-sm wf-ghost" title="How to read this page">?</div>
+				</div>
+				<div class="wf-note">Single header row: title · view nav · updated · help. ? opens slideover.</div>
+				<div class="wf-divider"></div>
+
+				<div class="wf-layout">
+					<!-- Master: Work type → Task; always one selected each -->
+					<div class="wf-sidebar">
+						<div class="wf-row" style="align-items: center; width: 100%">
+							<div class="wf-label" style="margin: 0">Work type</div>
+							<div class="wf-btn wf-sm wf-ghost" style="margin-left: auto">Collapse «</div>
+						</div>
+						<div class="wf-btn wf-sm wf-full wf-ghost">Software design and specs</div>
+						<div class="wf-btn wf-sm wf-full wf-ghost">Graphics, UI, and UX</div>
+						<div class="wf-btn wf-sm wf-full">Coding and implementation</div>
+						<div class="wf-btn wf-sm wf-full wf-ghost">Debugging, review, and refactoring</div>
+						<div class="wf-btn wf-sm wf-full wf-ghost">Structured documents and decisions</div>
+						<div class="wf-btn wf-sm wf-full wf-ghost">Dramatic prose and creative writing</div>
+						<div class="wf-btn wf-sm wf-full wf-ghost">Home economy, budgets, and numbers</div>
+						<div class="wf-note">All 7 work types listed. One always selected (filled).</div>
+
+						<div class="wf-divider light"></div>
+						<div class="wf-label">Task</div>
+						<div class="wf-btn wf-sm wf-full wf-ghost">Small edits, renames, boilerplate…</div>
+						<div class="wf-btn wf-sm wf-full">Implement local or multi-file feature…</div>
+						<div class="wf-btn wf-sm wf-full wf-ghost">Explain unfamiliar legacy code…</div>
+						<div class="wf-btn wf-sm wf-full wf-ghost">Bulk transform / mechanical migration</div>
+						<div class="wf-note">Tasks for selected work type only. One always selected.</div>
+					</div>
+
+					<div class="wf-main">
+						<div class="wf-row" style="align-items: center; gap: 8px; width: 100%; flex-wrap: wrap">
+							<div class="wf-label" style="margin: 0">3rd-party model priority</div>
+							<div class="wf-btn wf-sm">Best fit first</div>
+							<div class="wf-btn wf-sm wf-ghost">Prefer included first</div>
+						</div>
+						<div class="wf-muted">Keep the recommended order (best fit for this task first).</div>
+
+						<div class="wf-spacer"></div>
+						<div class="wf-panel">
+							<div class="wf-panel-header">Priority order</div>
+							<div class="wf-text">Let Composer do the bulk edits. Bring in Hydrogen/Neon for
+								tricky cross-cutting parts, then switch back.</div>
+
+							<div class="wf-card">
+								<div class="wf-row" style="align-items: baseline; width: 100%; gap: 8px">
+									<div class="wf-card-title" style="margin: 0">1. Pin Composer 2.5 · no effort control</div>
+									<div class="wf-muted" style="margin-left: auto; text-align: right">$0.5 / $2.5</div>
+								</div>
+								<div class="wf-card-meta">[included] · default code executor</div>
+								<div class="wf-text">Pros: Saves Other pool; tool-tuned for multi-file edits.</div>
+								<div class="wf-text">Cons: Weaker on hard cross-cutting judgment; no effort toggle.</div>
+							</div>
+							<div class="wf-card">
+								<div class="wf-row" style="align-items: baseline; width: 100%; gap: 8px">
+									<div class="wf-card-title" style="margin: 0">2. Pin Gemini 4 Hydrogen · High</div>
+									<div class="wf-muted" style="margin-left: auto; text-align: right">$1.5 / $7.5</div>
+								</div>
+								<div class="wf-card-meta">[3rd-party] · mid-tier workhorse</div>
+								<div class="wf-text">Pros: Strong when Composer is not enough; cheaper than Neon.</div>
+								<div class="wf-text">Cons: Spends Other pool; overkill for mechanical diffs.</div>
+							</div>
+							<div class="wf-card">
+								<div class="wf-row" style="align-items: baseline; width: 100%; gap: 8px">
+									<div class="wf-card-title" style="margin: 0">3. Pin Gemini 4 Neon · High</div>
+									<div class="wf-muted" style="margin-left: auto; text-align: right">$3 / $15</div>
+								</div>
+								<div class="wf-card-meta">[3rd-party] · frontier when stuck</div>
+								<div class="wf-text">Pros: Best for tricky cross-cutting parts; then return to Composer.</div>
+								<div class="wf-text">Cons: Highest Other-pool spend in this list; not the default.</div>
+							</div>
+							<div class="wf-note">No “Escalate” label — last row is just another priority option.
+								Title row: Pin · effort left, list $/1M (or “incl. pool”) right-aligned.
+								Meta: UBadge pool + role only.</div>
+						</div>
+
+						<div class="wf-spacer"></div>
+						<div class="wf-panel">
+							<div class="wf-panel-header">Effort for this work type</div>
+							<div class="wf-table compact">
+								<div class="wf-row">
+									<div class="wf-text">Setting</div>
+									<div class="wf-text">When to use</div>
+								</div>
+								<div class="wf-divider light"></div>
+								<div class="wf-row">
+									<div class="wf-text">Low</div>
+									<div class="wf-text">Exact renames, format-only, spelled-out edits.</div>
+								</div>
+								<div class="wf-row">
+									<div class="wf-text">Normal</div>
+									<div class="wf-text">Small known changes you will review.</div>
+								</div>
+								<div class="wf-row">
+									<div class="wf-text">High</div>
+									<div class="wf-text">Default when judgment is still needed.</div>
+								</div>
+								<div class="wf-row">
+									<div class="wf-text">xHigh</div>
+									<div class="wf-text">Almost never for implementation.</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="wf-spacer"></div>
+						<div class="wf-panel">
+							<div class="wf-panel-header">Suggested skills for this task</div>
+							<div class="wf-muted">Info + links. Keep coding skills minimal so Composer stays fast.</div>
+							<div class="wf-card compact">
+								<div class="wf-card-title">/spec (implement stage)</div>
+								<div class="wf-card-meta">link · local skill</div>
+								<div class="wf-text">Executes one planned phase at a time with a minimal read-set.</div>
+							</div>
+							<div class="wf-card compact">
+								<div class="wf-card-title">test-driven-development / tdd</div>
+								<div class="wf-card-meta">link · installable</div>
+								<div class="wf-text">Red → minimal green → refactor through public interfaces.</div>
+							</div>
+							<div class="wf-card compact">
+								<div class="wf-card-title">workers-best-practices / stack skills</div>
+								<div class="wf-card-meta">link · personal store</div>
+								<div class="wf-text">Load the runtime skill matching your repo.</div>
+							</div>
+						</div>
+
+						<div class="wf-spacer"></div>
+						<div class="wf-panel">
+							<div class="wf-panel-header">▾ Why these model choices</div>
+							<div class="wf-muted">Collapsible body (workbook reasoning blocks). Closed by default in product.</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- MASTER COLLAPSED: thin icon rail only -->
+		<div class="wf-col" style="width: 48%">
+			<div class="wf-h3">Master collapsed — thin expand rail</div>
+			<div class="wf-box">
+				<div class="wf-row" style="align-items: center; gap: 8px; width: 100%; flex-wrap: wrap">
+					<div class="wf-h1" style="margin: 0">AI model guide</div>
+					<div class="wf-tab active">Decide</div>
+					<div class="wf-tab">Price vs rank</div>
+					<div class="wf-muted" style="margin-left: auto">Updated 2026-12-01</div>
+					<div class="wf-btn wf-sm wf-ghost">?</div>
+				</div>
+				<div class="wf-divider"></div>
+
+				<div class="wf-layout">
+					<div class="wf-sidebar wf-narrow" style="width: 40px; min-width: 40px; max-width: 40px; padding: 4px; text-align: center">
+						<div class="wf-btn wf-sm" title="Expand work type / task">»</div>
+					</div>
+					<div class="wf-main">
+						<div class="wf-note">Collapsed master = thin vertical strip, only the expand icon. No labels. Selection retained; content takes the rest.</div>
+						<div class="wf-row" style="align-items: center; gap: 8px; width: 100%; flex-wrap: wrap">
+							<div class="wf-label" style="margin: 0">3rd-party model priority</div>
+							<div class="wf-btn wf-sm">Best fit first</div>
+							<div class="wf-btn wf-sm wf-ghost">Prefer included first</div>
+						</div>
+						<div class="wf-spacer"></div>
+						<div class="wf-panel">
+							<div class="wf-panel-header">Priority order</div>
+							<div class="wf-card compact">
+								<div class="wf-row" style="align-items: baseline; width: 100%; gap: 8px">
+									<div class="wf-card-title" style="margin: 0">1. Pin Composer 2.5 · no effort control</div>
+									<div class="wf-muted" style="margin-left: auto; text-align: right">$0.5 / $2.5</div>
+								</div>
+								<div class="wf-card-meta">[included]</div>
+								<div class="wf-text">Pros / Cons as in expanded state.</div>
+							</div>
+							<div class="wf-card compact">
+								<div class="wf-row" style="align-items: baseline; width: 100%; gap: 8px">
+									<div class="wf-card-title" style="margin: 0">2. Pin Gemini 4 Hydrogen · High</div>
+									<div class="wf-muted" style="margin-left: auto; text-align: right">$1.5 / $7.5</div>
+								</div>
+								<div class="wf-card-meta">[3rd-party]</div>
+								<div class="wf-text">Pros / Cons…</div>
+							</div>
+							<div class="wf-card compact">
+								<div class="wf-row" style="align-items: baseline; width: 100%; gap: 8px">
+									<div class="wf-card-title" style="margin: 0">3. Pin Gemini 4 Neon · High</div>
+									<div class="wf-muted" style="margin-left: auto; text-align: right">$3 / $15</div>
+								</div>
+								<div class="wf-card-meta">[3rd-party]</div>
+								<div class="wf-text">Pros / Cons…</div>
+							</div>
+						</div>
+						<div class="wf-spacer"></div>
+						<div class="wf-panel">
+							<div class="wf-panel-header">Effort → then Suggested skills</div>
+							<div class="wf-muted">Same stack; detail column uses nearly full width.</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="wf-spacer"></div>
+	<div class="wf-h3">Help slideover (from ? in top nav)</div>
+	<div class="wf-box" style="width: 42%">
+		<div class="wf-panel-header">How to read this page</div>
+		<div class="wf-text">Left panel picks what you are looking up (work type and task)—that is
+			navigation, not a model ranking.</div>
+		<div class="wf-text">Priority order lists models with pros and cons. Later options are still
+			valid choices; use them when earlier ones are not enough.</div>
+		<div class="wf-text">Best fit first vs Prefer included first reorders how 3rd-party vs included
+			models appear. Effort and skills are reference for the selected work type / task.</div>
+		<div class="wf-muted">Nuxt: USlideover from header help button. Not an inline callout.</div>
+	</div>
+</body>
+
+</html>

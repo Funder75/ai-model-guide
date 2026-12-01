@@ -1,0 +1,41 @@
+{
+	"css.customData": [".vscode/tailwind.css-data.json"],
+	"files.associations": {
+		"*.css": "tailwindcss"
+	},
+	"editor.defaultFormatter": "biomejs.biome",
+	"editor.formatOnSave": true,
+	"editor.formatOnSaveMode": "file",
+	"editor.codeActionsOnSave": {
+		"source.organizeImports.biome": "explicit",
+		"source.fixAll.biome": "explicit"
+	},
+	"[json]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	},
+	"[jsonc]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	},
+	"[javascript]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	},
+	"editor.insertSpaces": false,
+	"biome.enabled": true,
+	"search.exclude": {
+		"**/node_modules": true,
+		"**/dist": true
+	},
+	"explorer.fileNesting.enabled": true,
+	"explorer.fileNesting.expand": false,
+	"explorer.fileNesting.patterns": {
+		"*.ts": "${capture}.*.ts",
+		"*.js": "${capture}.*.js"
+	},
+	"markdownInlineEditor.tables.style": "preview",
+	"markdownInlineEditor.tables.cjkWidthRatio": 2,
+	"markdownInlineEditor.tables.maxColumnWidth": 48,
+	"markdownInlineEditor.tables.rowSeparators": false
+}

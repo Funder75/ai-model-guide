@@ -1,0 +1,40 @@
+---
+description: Minimal styling and flat semantic markup for HTML/Vue/CSS
+globs: "**/*.{vue,css,html}"
+alwaysApply: false
+---
+
+# Minimal Styling and Flat Markup
+
+Based on the Google HTML/CSS Style Guide and MDN semantic HTML guidance.
+
+## Minimal styling
+
+- Tailwind + Nuxt UI are the styling framework and must cover ~90% of needs. Use Nuxt UI components' built-in appearance and semantic tokens (`text-default`, `text-muted`, `bg-default`, `bg-elevated`, `text-highlighted`) first.
+- Do not stack long utility-class lists on elements. If an element needs more than ~5-6 classes, reconsider the markup or use the component's intended variant/prop instead.
+- When unsure whether styling is needed, leave it out. Default browser/Nuxt UI appearance is preferred over speculative styling.
+- No inline `style` attributes, no new `<style>` blocks in components, and no new global stylesheet dumps unless a design requirement cannot be met with existing utilities. Never use `!important`.
+
+## Minimal nesting / semantic HTML
+
+- Keep element nesting flat: no wrapper `div`s that exist only to attach a class. Apply layout classes directly to the semantic element.
+- Use elements for their purpose: `button` for actions, `a` for navigation, headings/`p`/`ul` for content, landmarks `header`/`nav`/`main`/`footer` for page regions. Consult MDN when unsure.
+- Each new wrapper element must justify itself: layout grouping that utilities on the child cannot achieve, or accessibility/semantics. (`UApp` at the root is required by Nuxt UI — that counts as justified.)
+
+## Example
+
+```html
+<!-- BAD: wrapper divs, redundant utilities, inline style -->
+<div class="container">
+  <div class="flex flex-col">
+    <div class="text-wrapper">
+      <span class="text-3xl font-semibold text-highlighted block" style="margin-top: 8px">Title</span>
+    </div>
+  </div>
+</div>
+
+<!-- GOOD: flat, semantic, minimal classes -->
+<main class="flex flex-col gap-4 p-8">
+  <h1 class="text-3xl font-semibold text-highlighted">Title</h1>
+</main>
+```

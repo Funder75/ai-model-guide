@@ -1,0 +1,18 @@
+{
+	"name": "ai-model-guide",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@11.1.1",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"check": "biome check --write .",
+		"check:ci": "biome check ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.8",
+		"typescript": "5.9.3"
+	}
+}

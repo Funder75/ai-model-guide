@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>bootstrap-project wireframe — Price vs rank</title>
+	<link rel="stylesheet" href="https://unpkg.com/chalk-css@0.2.0/chalk.css" />
+</head>
+
+<body class="wf-screen">
+	<div class="wf-annotation">
+		Advisory Chalk wire — Price vs rank (Layout B). Shares Decide chrome: UHeader +
+		UNavigationMenu (Decide | Price vs rank) · Updated · ? → USlideover. Body is a single
+		full-width Operate stack (no master–detail). Nuxt UI intent: UToggleGroup for pool filter
+		and Value basis; UToggle or UButton for Show skip list; UTable
+		(https://ui.nuxt.com/docs/components/table) with sticky header + TanStack column sorting
+		via header clicks only (no Sort-by strip); UTooltip on each column header for “what this
+		column means” (workbook COLUMN_HELP). No visitor empty/error or load chrome — data is
+		typed TS modules statically imported; broken refs fail typecheck/build (see D5, D6). Demo numbers from
+		workbook static data.
+	</div>
+
+	<div class="wf-box" style="width: 92%">
+		<div class="wf-h3">Default — All pools · skip hidden · Value (Intel) ↓</div>
+
+		<!-- Shared chrome with Decide -->
+		<div class="wf-row" style="align-items: center; gap: 8px; width: 100%; flex-wrap: wrap">
+			<div class="wf-h1" style="margin: 0">AI model guide</div>
+			<div class="wf-tab">Decide</div>
+			<div class="wf-tab active">Price vs rank</div>
+			<div class="wf-muted" style="margin-left: auto">Updated 2026-12-01</div>
+			<div class="wf-btn wf-sm wf-ghost" title="How to read this page">?</div>
+		</div>
+		<div class="wf-note">Same single header row as Decide. Price vs rank tab is active.</div>
+		<div class="wf-divider"></div>
+
+		<!-- Pool filter + skip -->
+		<div class="wf-row" style="align-items: center; gap: 8px; width: 100%; flex-wrap: wrap">
+			<div class="wf-btn wf-sm">All pools</div>
+			<div class="wf-btn wf-sm wf-ghost">Included only</div>
+			<div class="wf-btn wf-sm wf-ghost">3rd-party only</div>
+			<div class="wf-btn wf-sm wf-ghost" style="margin-left: auto">Show skip list</div>
+		</div>
+		<div class="wf-note">UToggleGroup (exclusive pool) + UToggle/UButton (skip list off by
+			default). Pool filter dims non-matching rows (· prefix) rather than removing them.</div>
+
+		<div class="wf-spacer"></div>
+
+		<!-- Value basis -->
+		<div class="wf-label">Value score basis</div>
+		<div class="wf-row" style="align-items: center; gap: 8px; width: 100%; flex-wrap: wrap">
+			<div class="wf-btn wf-sm">Intel</div>
+			<div class="wf-btn wf-sm wf-ghost">Coding</div>
+			<div class="wf-btn wf-sm wf-ghost">Arena</div>
+		</div>
+		<div class="wf-muted">Value = AA Intel ÷ blended list $/1M (min $2 in the denominator).
+			Changing basis resorts by Value ↓. Pick overview by value-for-money—not an
+			included-vs-3rd-party board.</div>
+
+		<div class="wf-spacer"></div>
+
+		<!-- Comparison table: UTable, header-click sort, header tooltips -->
+		<div class="wf-panel">
+			<div class="wf-panel-header">UTable — model comparison</div>
+			<div class="wf-table compact">
+				<div class="wf-row">
+					<div class="wf-text" title="Model name. Click header to sort A–Z.">Model ↕</div>
+					<div class="wf-text"
+						title="Billing bucket: included vs 3rd-party. Context only—not a strategy board.">
+						Pool ⓘ ↕</div>
+					<div class="wf-text"
+						title="API list price $/1M input / output (Fast off). Sort uses input $.">
+						$/1M ⓘ ↕</div>
+					<div class="wf-text"
+						title="Value for money: selected quality ÷ blended list $/1M (min $2 denom).">
+						Value (AA Intel) ⓘ ↓</div>
+					<div class="wf-text"
+						title="Artificial Analysis Intelligence Index v5 (0–100). Higher is better.">
+						AA Intel ⓘ ↕</div>
+					<div class="wf-text"
+						title="AA Coding Agent Index v2.1: model + harness on hard repo tasks.">
+						Coding ⓘ ↕</div>
+					<div class="wf-text"
+						title="Blind human preference (Arena Text). Higher Elo-like score is preferred more.">
+						Arena ⓘ ↕</div>
+					<div class="wf-text"
+						title="Measured average API spend per AA task (incl. thinking). Not the Value denom.">
+						$/task ⓘ ↕</div>
+					<div class="wf-text"
+						title="Short note on where the model tends to fit when picking.">
+						Role ⓘ ↕</div>
+				</div>
+				<div class="wf-divider light"></div>
+				<div class="wf-row">
+					<div class="wf-text">Gemini 4 Hydrogen</div>
+					<div class="wf-text">3rd-party</div>
+					<div class="wf-text">$1.5 / $7.5</div>
+					<div class="wf-text">13.50</div>
+					<div class="wf-text">54 (xH)</div>
+					<div class="wf-text">—</div>
+					<div class="wf-text">1,490</div>
+					<div class="wf-text">$3.16 (xH)</div>
+					<div class="wf-text">Best mid-tier workhorse…</div>
+				</div>
+				<div class="wf-row">
+					<div class="wf-text">Gemini 4 Argon</div>
+					<div class="wf-text">3rd-party</div>
+					<div class="wf-text">$2 / $10</div>
+					<div class="wf-text">9.56</div>
+					<div class="wf-text">51 (H)</div>
+					<div class="wf-text">—</div>
+					<div class="wf-text">1,520 (#2)</div>
+					<div class="wf-text">$7.68 (H)</div>
+					<div class="wf-text">Best writing &amp; factuality…</div>
+				</div>
+				<div class="wf-row">
+					<div class="wf-text">Grok 4.7</div>
+					<div class="wf-text">included</div>
+					<div class="wf-text">$2 / $6</div>
+					<div class="wf-text">8.75</div>
+					<div class="wf-text">35 (xH)</div>
+					<div class="wf-text">41.6</div>
+					<div class="wf-text">1,444 (#48)</div>
+					<div class="wf-text">$15.35 (Cod. xH)</div>
+					<div class="wf-text">Strong list-price VFM…</div>
+				</div>
+				<div class="wf-row">
+					<div class="wf-text">Gemini 4 Neon</div>
+					<div class="wf-text">3rd-party</div>
+					<div class="wf-text">$3 / $15</div>
+					<div class="wf-text">7.50</div>
+					<div class="wf-text">62 (xH) / 60 (H)</div>
+					<div class="wf-text">58.6 (#1)</div>
+					<div class="wf-text">1,512 (#3)</div>
+					<div class="wf-text">$3.74 (H)</div>
+					<div class="wf-text">#1 frontier value…</div>
+				</div>
+				<div class="wf-row">
+					<div class="wf-text">Gemini 4 Carbon</div>
+					<div class="wf-text">3rd-party</div>
+					<div class="wf-text">$4 / $20</div>
+					<div class="wf-text">5.62</div>
+					<div class="wf-text">60 (H)</div>
+					<div class="wf-text">55.5</div>
+					<div class="wf-text">1,527 (#1)</div>
+					<div class="wf-text">$7.76 (H)</div>
+					<div class="wf-text">#1 prose &amp; blunt clarity…</div>
+				</div>
+				<div class="wf-row">
+					<div class="wf-text">Muse Wonder</div>
+					<div class="wf-text">3rd-party</div>
+					<div class="wf-text">$4 / $20</div>
+					<div class="wf-text">4.12</div>
+					<div class="wf-text">44 (Max)</div>
+					<div class="wf-text">44.5</div>
+					<div class="wf-text">1,512 (#4)</div>
+					<div class="wf-text">$7.59 (Cod.)</div>
+					<div class="wf-text">Alternate prose voice…</div>
+				</div>
+				<div class="wf-row">
+					<div class="wf-text">Composer 2.5</div>
+					<div class="wf-text">included</div>
+					<div class="wf-text">$0.5 / $2.5</div>
+					<div class="wf-text">—</div>
+					<div class="wf-text">n/a</div>
+					<div class="wf-text">n/a</div>
+					<div class="wf-text">n/a</div>
+					<div class="wf-text">—</div>
+					<div class="wf-text">Default code executor…</div>
+				</div>
+				<div class="wf-row">
+					<div class="wf-text">Auto</div>
+					<div class="wf-text">included</div>
+					<div class="wf-text">incl. pool</div>
+					<div class="wf-text">—</div>
+					<div class="wf-text">—</div>
+					<div class="wf-text">—</div>
+					<div class="wf-text">—</div>
+					<div class="wf-text">—</div>
+					<div class="wf-text">Cost-mode router…</div>
+				</div>
+			</div>
+			<div class="wf-note">Product: UTable sticky header. Sorting = header click only (TanStack
+				sortingOptions / column enableSorting); active column shows ↑/↓. Column meaning =
+				UTooltip wrapping each header label (ⓘ affordance optional). No separate Sort-by
+				strip; no “What the columns mean” collapsible. Skip rows omitted until toggle on.</div>
+		</div>
+
+		<div class="wf-spacer"></div>
+		<div class="wf-muted">Sources: Cursor pricing, AA Intelligence v5, Coding Agent v2.1,
+			Arena Text, AA $/task. Value = AA Intel ÷ max(blended list $/1M, $2).</div>
+	</div>
+
+	<div class="wf-spacer"></div>
+	<div class="wf-h3">Column-header tooltip (hover/focus example)</div>
+	<div class="wf-box" style="width: 42%">
+		<div class="wf-panel-header">UTooltip · Value (AA Intel)</div>
+		<div class="wf-text">Value for money: selected quality score (Intel, Coding, or Arena) ÷
+			blended list price (input + output÷3), with a $2 minimum on the denominator so
+			ultra-cheap models cannot runaway. Uses list price, not AA $/task.</div>
+		<div class="wf-muted">Same pattern for Pool, $/1M, AA Intel, Coding, Arena, $/task, Role
+			(workbook COLUMN_HELP). Click still sorts; hover/focus shows the hint.</div>
+	</div>
+
+	<div class="wf-spacer"></div>
+	<div class="wf-h3">Help slideover (from ? — Price vs rank copy)</div>
+	<div class="wf-box" style="width: 42%">
+		<div class="wf-panel-header">How to read this page</div>
+		<div class="wf-text">This table compares models by list price and public score fields. Click
+			a column header to sort; hover a header for what that column means.</div>
+		<div class="wf-text">Pool filter highlights Included vs 3rd-party without hiding the other
+			rows (· marks dimmed). Value basis switches which quality score feeds the Value column.</div>
+		<div class="wf-text">Skip-list models are usually poor value for private work—show them only
+			when you want the full catalog.</div>
+		<div class="wf-muted">Nuxt: same USlideover pattern as Decide; page-specific body. Not an
+			inline callout.</div>
+	</div>
+</body>
+
+</html>

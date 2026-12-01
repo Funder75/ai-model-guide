@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "monotonous-spacing",
+        "value": "*",
+        "files": [
+          "spec_docs/bootstrap-project/bootstrap-project.wire.html"
+        ],
+        "createdAt": "2026-12-01T17:58:21.304Z",
+        "reason": "Chalk advisory wireframe for product layout; not a designed UI surface — uniform wf-* spacing is intentional fixture chrome"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+---
+description: Core conventions for the AI model guide site
+alwaysApply: true
+---
+
+# Project Core Conventions
+
+## Scope discipline
+
+- Solve tasks with the smallest correct change. No drive-by refactors, renames, or cleanup outside the task.
+- Only change what is directly relevant to the current ask. If you notice something unrelated while working — a bug, smell, missing test, naming inconsistency — mention it in chat; do not fix or refactor it unless the user asks.
+- Ask before adding any package, feature, or dependency.
+- Do not add Pinia (or another global store library). Shared UI state is Vue reactivity in feature modules + readonly composables.
+- Do not add a test framework unless explicitly requested.
+- Don't add abstraction (interfaces, factories, generic wrappers, config layers) for a single current use case.
+- Prefer functions over classes unless lifecycle or polymorphism is required.
+- Don't introduce service, manager, helper, factory, provider or facade layers unless they solve an existing problem.
+
+## Tooling
+
+- Package manager is **pnpm**. Run scripts from the repo root (`pnpm check`, `pnpm build`, `pnpm dev`).
+- Lint and format with Biome only (`pnpm check`, `pnpm run check:ci`). Never add ESLint or Prettier.
+- No secrets in the client bundle. Do not commit tokens or `.env` files with secrets.
+
+## TypeScript
+
+- **Module header:** every new `.ts` file starts with a file-level `/** … */` block (before imports) stating the module's responsibility in one to three sentences — what it owns, what it must not do, and non-obvious boundaries. Do not repeat the file path or filename.
+- **Constants — extract only when it earns its place.** Extract a named constant only if the literal is used in more than one place, has non-obvious meaning, or encodes a domain rule. Single-use self-explanatory literals stay inline.
+- **File-local constants** stay in that file (dedicated block at the top of the script). **Shared constants** go in a dedicated module next to the feature that owns them.
+- Strong typing everywhere: no implicit `any`, prefer `unknown` at boundaries, explicit return types on exported functions.
+- Prefer named annotations (`: Type`). Use `satisfies` only when you need literal inference that `: Type` would widen away (e.g. guide catalog `as const` + `ModelId`).
+- Avoid type assertions (`as`) and non-null assertions (`!`) unless truly safe.
+- Prefer discriminated unions and exhaustive `switch` over boolean flags or stringly-typed state.
+- Fixed string sets (page id, pool, value basis) are unions or const objects — not free `string`.
+- Honor strict compiler options: `verbatimModuleSyntax`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`. Use `import type` for type-only imports.
+- Guide data completeness is enforced by types (`NonEmptyArray`, `ModelId` as keyof catalog) — no Zod, JSON Schema, or runtime assert helper for guide data in v1.
+
+## Error handling
+
+- v1: thrown `Error` caught at the app shell for unexpected failures. Do not introduce a `Result`/`Ok` union unless the user asks.
+- Never silently swallow an error (empty `catch`). At minimum, surface or rethrow it.
+
+## Vue
+
+- `<script setup lang="ts">` only — no Options API.
+- Type props and emits with `defineProps<T>()` / `defineEmits<T>()` using an interface/type, not runtime prop validators, when types alone are sufficient.
+- Composables (`useX`) have a single responsibility and return an explicitly typed object.
+- Never mutate props directly. Application state mutates only through explicit handlers/commands; UI reads via `ref`/`reactive` or `shallowReadonly` composables.
+- Prefer `readonly` arrays/objects where mutation isn't the intent.
+
+## Naming
+
+- Booleans: prefix `is`/`has`/`should` (`isLoading`, `hasError`).
+- Event handlers: prefix `on` (props/emits) or `handle` (local functions).
+- No abbreviations unless domain-standard.
+- TypeScript modules use kebab-case filenames (`use-decide-selection.ts`).
+
+## Project structure
+
+- Organize under `src/features/<concern>/` (shell, decide, price-vs-rank, guide-data). Never by technical layer alone (`components/`, `composables/`, `domain/` as the primary taxonomy).
+- Prefer adding files next to the feature they belong to. Keep folder depth shallow (normally ≤ two levels inside a feature).
+- Co-locate files that change together. Prefer many small focused files over large multipurpose files.
+- Keep the repo root thin (`main.ts` / `App.vue` / styles / env typings once the Vite app exists).
+
+## Complexity budget
+
+- Prefer duplication over premature abstraction.
+- Don't introduce generic utilities until at least three concrete use cases exist.
+- Solve today's problem, not a hypothetical future one.
+- Prefer explicit code over configurable code.
+- When in doubt, write the simpler solution.
+
+## Navigation
+
+- Optimize for discoverability over reuse.
+- A developer should be able to locate any implementation within 30 seconds.
+- Avoid deep folder hierarchies.
