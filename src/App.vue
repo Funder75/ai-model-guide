@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import ShellStub from "./features/shell/ShellStub.vue";
+import AppShell from "./features/shell/AppShell.vue";
 </script>
 
 <template>
 	<UApp>
-		<ShellStub />
+		<AppShell />
 	</UApp>
 </template>

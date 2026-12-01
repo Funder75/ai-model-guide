@@ -1,6 +1,6 @@
 # AI model guide
 
-Public static site that helps people pick a Cursor AI model, tier, and effort. Built with Vue, Vite, and Nuxt UI; recommendations come from typed in-repo data (Guide and Price vs rank land after Scaffold).
+Public static site that helps people pick a Cursor AI model, tier, and effort. Built with Vue, Vite, and Nuxt UI. Recommendations and comparison rows come only from typed modules under `src/features/guide-data/` that Vite bundles at build time — no fetch, secrets, or runtime data load.
 
 ## Requirements
 
@@ -15,6 +15,14 @@ pnpm dev
 ```
 
 Then open the URL Vite prints (default `http://localhost:5173/ai-model-guide/`).
+
+## Visitor behaviour
+
+- **Guide** — Always one work type and one task selected. Priority order comes from that task’s authored options (including former escalate follow-ons as ordinary numbered rows with pros/cons). **Prefer included first** lists included-pool options before 3rd-party while keeping relative order within each group. Effort and suggested skills follow the selected type/task. There is no “Why these model choices” rationale panel.
+- **Price vs rank** — Full-width comparison table. Pool filter dims non-matching rows (leading `·`) instead of hiding them. Skip-list models are omitted until **Show skip list** is on. Value = selected quality ÷ blended list $/1M with a $2 denominator floor; changing Value basis resorts by Value descending. Sort only from column-header clicks (↑/↓ on the active column); header tooltips explain each column.
+- Shell tabs switch Guide ↔ Price vs rank in memory (no router). Help (`?`) opens a page-specific slideover. The header **Updated** stamp comes from `guideData.updated`.
+
+Maintainers edit `src/features/guide-data/guide-data.ts` and run `pnpm check` / `pnpm build` — incomplete catalogs or bad model ids fail typecheck/build rather than shipping empty visitor chrome.
 
 ## Scripts
 

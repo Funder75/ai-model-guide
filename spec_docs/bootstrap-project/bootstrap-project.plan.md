@@ -18,9 +18,9 @@ Phases for [bootstrap-project.spec.md](./bootstrap-project.spec.md).
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
 | **1** | Done | Scaffold app | High | automated | — | — |
-| **2** | Not started | Guide UI and data | High | automated | 1 | — |
-| **3** | Not started | CI and Pages | Medium | automated | 2 | 4 |
-| **4** | Not started | Update skill | Low | automated | 2 | 3 |
+| **2** | Done | Guide UI and data | High | automated | 1 | — |
+| **3** | Started | CI and Pages | Medium | automated | 2 | 4 |
+| **4** | Started | Update skill | Low | automated | 2 | 3 |
 | **5** | Not started | Land on main | Low | human | 3, 4 | — |
 
 ```mermaid
@@ -185,42 +185,42 @@ flowchart LR
 
 | Sub-task | Deliverable | Done when | Status |
 | -------- | ----------- | --------- | ------ |
-| 2a | `src/features/guide-data/` types + `guideData` port | `pnpm check` types-green on catalog | Not started |
-| 2b | Guide composable + SFCs | J1 Guide controls work in `pnpm dev` | Not started |
-| 2c | Price vs rank helpers + SFCs | J1 rank controls work in `pnpm dev` | Not started |
-| 2d | Shell chrome + README behaviour note | Header tabs / help / stamp wired | Not started |
+| 2a | `src/features/guide-data/` types + `guideData` port | `pnpm check` types-green on catalog | Done |
+| 2b | Guide composable + SFCs | J1 Guide controls work in `pnpm dev` | Done |
+| 2c | Price vs rank helpers + SFCs | J1 rank controls work in `pnpm dev` | Done |
+| 2d | Shell chrome + README behaviour note | Header tabs / help / stamp wired | Done |
 
 ### Acceptance scenarios
 
-- [ ] **A2.1 — Guide selection and Priority order**
+- [x] **A2.1 — Guide selection and Priority order**
   - Journey: J1 — Visitor picks a model, steps 2–3
   - Check: agent
   - Given the app is on Guide with imported `guideData`
   - When the visitor selects a work type and task (and optionally Prefer included first)
   - Then Priority order, effort, and suggested skills match Design / wire behaviour (`R1 (always selected)`, `R2 (priority order)`)
 
-- [ ] **A2.2 — Price vs rank compare**
+- [x] **A2.2 — Price vs rank compare**
   - Journey: J1 — Visitor picks a model, step 4
   - Check: agent
   - Given the visitor switches to Price vs rank
   - When they change pool, skip, Value basis, or header sort
   - Then rows follow `R3 (value score)`, `R4 (pool dim)`, `R5 (skip list)`, and `R6 (header sort)` (dim not hide; skip omitted by default; basis resorts Value ↓)
 
-- [ ] **A2.3 — Help slideover, no rationale panel**
+- [x] **A2.3 — Help slideover, no rationale panel**
   - Journey: J1 — Visitor picks a model, step 3 (help / layout)
   - Check: agent
   - Given Guide or Price vs rank is open
   - When the visitor opens `?` help
   - Then a slideover explains the page and no “Why these model choices” panel is present (`D9 (no rationale panel)`)
 
-- [ ] **A2.4 — Broken catalog fails verify**
+- [x] **A2.4 — Broken catalog fails verify**
   - Journey: —
   - Check: automated
   - Given a temporary bad ref or empty task `options` in guide-data
   - When `pnpm check` or `pnpm build` runs
   - Then verify fails (critical data bug — `R7 (bundled data)`, `D5 (no empty data UX)`); revert the bad edit before Done
 
-- [ ] **A2.5 — Static import only**
+- [x] **A2.5 — Static import only**
   - Journey: —
   - Check: agent
   - Given Guide and Price vs rank are wired
@@ -229,8 +229,8 @@ flowchart LR
 
 ### Done when
 
-- [ ] `pnpm check` and `pnpm build` pass (High verify — Project conventions)
-- [ ] Project docs / code docs updated per Documenting changes (README behaviour note; module headers on new `.ts` files)
+- [x] `pnpm check` and `pnpm build` pass (High verify — Project conventions)
+- [x] Project docs / code docs updated per Documenting changes (README behaviour note; module headers on new `.ts` files)
 
 ### Gates
 
@@ -245,10 +245,10 @@ flowchart LR
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `pnpm check` exit 0; `pnpm build` exit 0 (`vite build` + `vue-tsc --noEmit`). **A2.1:** `pnpm dev` → `http://127.0.0.1:5173/ai-model-guide/` HTTP 200; Vite module curl of `GuidePage.vue` shows Work type / Prefer included / Priority order / Effort / Suggested skills; logic evidence `/opt/cursor/artifacts/a2-logic-evidence.txt` — coding/feature options flatten escalate to 3 rows (Composer → Hydrogen → Neon) with pros/cons; draft-spec prefer-included reorders `neon > grok > neon` → `grok > neon > neon`; UI module excerpt `/opt/cursor/artifacts/a2-ui-module-evidence.txt`. **A2.2:** same logic file — Hydrogen Value(intel)=13.5, Neon=7.5, Auto=null; skip off hides 5 skip models (8/13 visible); Value↓ order matches R3; pool dim flag for Neon under incl filter; `PriceVsRankPage` wires pool/skip/basis/`toggleHeaderSort`/`UTable`/`UTooltip`. **A2.3:** `AppShell` `USlideover` help copy present; no `assumptions`/`reasoning`/`skillGuide` on `guideData`; no “Why these model choices” string in `src/features`. **A2.4:** temporary `model: "not-a-real-model"` → `pnpm build` exit 2 with `TS2322` not assignable to `ModelId`; reverted; green build exit 0 — excerpt `/opt/cursor/artifacts/a2-4-red-green.txt`. **A2.5:** no `fetch(`/`import(`/axios/XHR in features; all consumers static-import `guide-data` — `/opt/cursor/artifacts/a2-static-import-evidence.txt`. Failure modes checked: bad ModelId fails verify; no rationale panel; static import only; empty/error chrome not shipped. Headless Chrome screenshots unavailable in this VM (GPU/Vulkan trap); evidence is curl + Node strip-types + typecheck.
+- Deviations: Guide master uses expand/collapse buttons rather than `UCollapsible` (same behaviour as wire). Price vs rank sorting is owned by `use-price-vs-rank` with header buttons calling `toggleHeaderSort` (UTable displays pre-sorted rows; no separate Sort-by strip). Authored `pros`/`cons` generated from workbook roles/escalate reasons during port (workbook lacked those fields). Added missing `auto` to `rankOrder` so Auto appears in Price vs rank (workbook omitted it). Biome renames `*Props` interfaces that are not Vue props → used `PriorityOrderRow`.
+- Follow-ups: Phase 3 CI/Pages. Optional: browser screenshot once GPU-capable runner available.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 3 — CI and Pages
