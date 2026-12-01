@@ -5,6 +5,8 @@ import { guideData } from "../guide-data/guide-data";
 import type { PageId } from "../guide-data/types";
 import PriceVsRankPage from "../price-vs-rank/PriceVsRankPage.vue";
 
+const GITHUB_REPO_URL = "https://github.com/Funder75/ai-model-guide";
+
 const page = ref<PageId>("guide");
 const isHelpOpen = ref(false);
 
@@ -43,11 +45,24 @@ const helpTitle = computed(() =>
 			<p class="text-muted text-sm m-0 ms-auto">
 				Updated {{ guideData.updated }}
 			</p>
+			<UColorModeSwitch color="neutral" size="sm" />
 			<UButton
 				color="neutral"
 				variant="ghost"
 				size="sm"
-				label="?"
+				icon="i-simple-icons:github"
+				label="GitHub"
+				:to="GITHUB_REPO_URL"
+				target="_blank"
+				title="View source on GitHub"
+				aria-label="View source on GitHub"
+			/>
+			<UButton
+				color="neutral"
+				variant="ghost"
+				size="sm"
+				square
+				icon="i-lucide-circle-help"
 				title="How to read this page"
 				aria-label="How to read this page"
 				@click="isHelpOpen = true"

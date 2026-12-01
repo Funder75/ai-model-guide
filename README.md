@@ -22,7 +22,7 @@ Then open the URL Vite prints (default `http://localhost:5173/ai-model-guide/`).
 
 - **Guide** — Always one work type and one task selected. **Priority order** is a numbered list of options with pros/cons for that task. **Prefer included first** lists included-pool options before 3rd-party while keeping relative order within each group. Effort and suggested skills follow the selected work type and task.
 - **Price vs rank** — Full-width comparison table. Pool filter dims non-matching rows (leading `·`) instead of hiding them. Skip-list models are omitted until **Show skip list** is on. Value = selected quality ÷ blended list $/1M with a $2 denominator floor; changing Value basis resorts by Value descending. Sort only from column-header clicks (↑/↓ on the active column); header tooltips explain each column.
-- Shell tabs switch Guide ↔ Price vs rank in memory (no router). Help (`?`) opens a page-specific slideover. The header **Updated** stamp comes from `guideData.updated`.
+- Shell tabs switch Guide ↔ Price vs rank in memory (no router). Header **theme** switch toggles light and dark (persisted via VueUse). **GitHub** opens the public repo. Help (header icon) opens a page-specific slideover. The **Updated** stamp comes from `guideData.updated`.
 
 Maintainers edit `src/features/guide-data/guide-data.ts` and run `pnpm check` / `pnpm build` — incomplete catalogs or bad model ids fail typecheck/build before merge. For guided refreshes of prices, ranks, scores, and the `updated` stamp, use the in-repo Cursor skill [`.cursor/skills/update-guide-data/`](./.cursor/skills/update-guide-data/SKILL.md).
 
