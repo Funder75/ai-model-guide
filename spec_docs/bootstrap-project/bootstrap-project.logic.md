@@ -11,6 +11,7 @@ Rules for **bootstrap-project**. [bootstrap-project.spec.md](./bootstrap-project
 - Broken or empty statically imported data is a critical bug (typecheck/build fail), not visitor empty/error or load UX; maintainers edit typed data modules and verify before merge (`see D6 (typed guide data)`).
 - Scaffold adapts `smart-home` rules/settings and uses `src/features/` before guide UI (`see R10 (conventions first)`, `D7 (smart-home conventions)`).
 - Bootstrap runs on `bootstrap-project` with a public GitHub remote; `main` stays nearly empty until squash-merge (`see R11 (bootstrap branch)`, `D11 (remote and branch)`).
+- Pages deploy is static-only: correct Vite `base`, `.nojekyll`, no history-mode routes (`see R12 (pages static hosting)`, `D12 (pages static hosting)`).
 
 ## Rules
 
@@ -102,6 +103,15 @@ Rules for **bootstrap-project**. [bootstrap-project.spec.md](./bootstrap-project
 - Until this feature lands, bootstrap commits MUST go to `bootstrap-project`, not `main`. `main` MUST stay nearly empty (minimal placeholder only).
 - Landing on `main` MUST be a squash-merge of `bootstrap-project` after Work split steps 1–4 are done.
 
+### R12 (pages static hosting)
+
+**Lands in:** Vite config + `.github/workflows/` deploy job (`see D12 (pages static hosting)`, `D1 (pages deploy)`)
+
+- The production build MUST set Vite `base` to the live GitHub Pages path (project site `'/<repo>/'`, or `'/'` only for a user/org root site).
+- The Pages deploy artifact MUST include `.nojekyll`.
+- v1 MUST NOT use history-mode client routes or a `404.html` SPA rewrite; Decide / Price vs rank stay shell `page` state (`see D2 (stack)`).
+- v1 MUST NOT rely on custom response headers or server-side redirects on Pages.
+
 ## Actors and entry points
 
 | Entry point | User action | System response | Handled by |
@@ -170,3 +180,4 @@ sequenceDiagram
 | R9 (maintainer verify) | Biome or build fails | Block merge readiness | CI / local scripts | Tool output |
 | R10 (conventions first) | Guide UI started without adapted rules/settings | Block Scaffold Done when; finish `D7 (smart-home conventions)` adaptations first | Scaffold / plan Close-out | — |
 | R11 (bootstrap branch) | No GitHub remote, or bootstrap commits targeting `main` before land | Block Cloud Agent / Scaffold start; create public `origin`, use `bootstrap-project`, keep `main` nearly empty | git / Work split step 0 | — |
+| R12 (pages static hosting) | Wrong Vite `base`, missing `.nojekyll`, or history-mode deep routes on Pages | Broken assets / 404 on refresh; block CI Done when until `base` and artifact match `D12` | Vite config + deploy workflow | — |

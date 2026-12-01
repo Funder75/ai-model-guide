@@ -164,6 +164,7 @@ Covers: `G2 (maintain data)`, `G3 (ship open)`
 - **Accessibility:** Basic usable HTML controls; do not invent a full WCAG program in v1.
 - **Security:** Public static site only; no secrets in the client bundle; no auth surface.
 - **Performance:** Static assets suitable for GitHub Pages; no required backend round-trip for recommendations.
+- **GitHub Pages:** Static file hosting only — set Vite `base` to the real site path, ship `.nojekyll` in the deploy artifact, and do not use history-mode deep routes (`see D12 (pages static hosting)`, `D2 (stack)`).
 
 ## Notes
 
@@ -204,7 +205,7 @@ Ship Decide and Price vs rank as the two primary surfaces under `src/features/` 
 0. **Remote and branch layout.** Covers process for Cloud Agents / `G3 (ship open)`. Outcome: public GitHub `origin` exists; `main` is nearly empty; all bootstrap work is on `bootstrap-project` ready for Cloud Agents. Squash-merge to `main` only after later steps finish (`see D11 (remote and branch)`). **Do not start Scaffold/UI until the remote and branch layout exist.**
 1. **Scaffold (conventions first).** Covers `G3 (ship open)`. Outcome: finish any remaining `D7 (smart-home conventions)` gaps, then a runnable Vue + Vite + Nuxt UI app on the existing `src/features/` skeleton. Main surface: conventions + tooling. **Do not start Decide/Price UI until the app boots on those conventions.**
 2. **Guide UI and data.** Covers `G1 (public guide)`. Outcome: Decide and Price vs rank work from complete statically imported typed data; broken catalogs fail typecheck/build (no visitor empty/error or load chrome). Main surface: UI and domain data under `src/features/`.
-3. **CI and Pages.** Covers `G3 (ship open)`. Outcome: GHA checks on PR/`main` and deploys the build to GitHub Pages on merge. Main surface: workflows.
+3. **CI and Pages.** Covers `G3 (ship open)`. Outcome: GHA checks on PR/`main` and deploys the build to GitHub Pages on merge with correct Vite `base` and `.nojekyll` (`see D12 (pages static hosting)`). Main surface: workflows.
 4. **Update skill.** Covers `G2 (maintain data)`. Outcome: In-repo skill documents and steers safe data refreshes. Main surface: skill + guide-data modules.
 5. **Land on main.** Squash-merge `bootstrap-project` into `main` when the feature is done so Pages/CI on `main` serve the finished site (`see D11 (remote and branch)`).
 
@@ -222,11 +223,12 @@ Ship Decide and Price vs rank as the two primary surfaces under `src/features/` 
 - **Date:** 2026-12-01 · **Area:** CI / hosting
 - **Why:** Matches “deploy when merging to main” without a second host account.
 - **Rejected:** Cloudflare Pages via GHA; build-only CI with manual deploy.
+- **How:** Artifact and Vite `base` follow `D12 (pages static hosting)`.
 
 ### D2 (stack) — Vue + Vite + Nuxt UI (not full Nuxt), TypeScript, Biome
 
 - **Date:** 2026-12-01 · **Area:** tooling / UI
-- **Why:** Author-required stack; Nuxt UI docs and MCP cover components without a Nitro app. Price vs rank uses Nuxt UI `UTable` (TanStack under the hood) for sticky header-click sort.
+- **Why:** Author-required stack; Nuxt UI docs and MCP cover components without a Nitro app. Price vs rank uses Nuxt UI `UTable` (TanStack under the hood) for sticky header-click sort. Shell `page` state (no `vue-router`) also keeps v1 safe on static GitHub Pages (`see D12 (pages static hosting)`).
 - **Rejected:** Full Nuxt/Nitro fullstack for v1; Pinia or another global store; Zod / JSON Schema / runtime assert helpers for guide data; `vue-router` (shell `page` state only); adding `@tanstack/vue-table` outside what `UTable` already pulls; i18n libraries; other UI kits (e.g. PrimeVue).
 
 ### D3 (static data) — Recommendations come from in-repo static data statically imported into the build
@@ -296,6 +298,17 @@ Ship Decide and Price vs rank as the two primary surfaces under `src/features/` 
   - All bootstrap work (this spec folder, conventions, app, CI, skill) happens on branch `bootstrap-project`.
   - When Work split steps 1–4 are done, squash-merge `bootstrap-project` into `main` (then enable/verify Pages from Actions on `main`).
 
+### D12 (pages static hosting) — Treat GitHub Pages as static files: correct `base`, `.nojekyll`, no history-mode routes
+
+- **Date:** 2026-12-01 · **Area:** CI / hosting
+- **Why:** Pages serves files only. History-mode client paths 404 on refresh/direct open; a wrong Vite `base` breaks asset URLs on project sites (`https://<owner>.github.io/<repo>/`); Jekyll can drop `_`-prefixed paths unless `.nojekyll` is present. Soft size/bandwidth quotas are irrelevant for this guide.
+- **Rejected:** History-mode `vue-router` (or path deep links) without an SPA fallback; assuming `base: '/'` on a project Pages URL; relying on Netlify-style `_redirects` / custom response headers; a v1 `404.html` SPA rewrite hack.
+- **How (binding for Scaffold / CI):**
+  - Keep Decide / Price vs rank as shell `page` state — no `vue-router`, no shareable path URLs in v1 (`see D2 (stack)`).
+  - Set Vite `base` to the real site path: project Pages → `'/<repo>/'`; user/org site at the root → `'/'`.
+  - Ensure the production artifact uploaded to Pages includes `.nojekyll` (workflow or build step).
+  - Do not depend on custom headers, server redirects, or SSR on Pages (`see` Non-goals, `D3 (static data)`).
+
 ## Technical notes (folded)
 
 ### UI
@@ -311,6 +324,10 @@ Ship Decide and Price vs rank as the two primary surfaces under `src/features/` 
 ### Conventions (Scaffold)
 
 **In short:** Land adapted `smart-home` rules and settings before UI (`see D7 (smart-home conventions)`). Feature folders and strict TS are binding for implementers; exact rule wording is adapted at Scaffold time from the live `smart-home` tree.
+
+### Pages (CI)
+
+**In short:** Deploy is static only (`see D1 (pages deploy)`, `D12 (pages static hosting)`). Configure Vite `base` for the chosen Pages URL shape; include `.nojekyll` in the artifact; do not add history-mode routing or server redirects for v1.
 
 ## Open questions
 

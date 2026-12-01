@@ -238,10 +238,10 @@ Header tooltip copy for Price vs rank (`see` J1).
 ### GitHub Pages artifact
 
 - **Kind:** storage / hosting · **Lands in:** `.github/workflows/` deploy job
-- **Request:** production Vite build output on merge to `main`
-- **Response:** public static site URL
-- **Boundary validation:** CI `pnpm check:ci` (or equivalent) and `pnpm build` before upload (`see D1 (pages deploy)`)
-- **Errors:** failed check or empty artifact fails the workflow; no client fallback
+- **Request:** production Vite build output on merge to `main`, built with Vite `base` matching the live Pages URL shape, including `.nojekyll` (`see D12 (pages static hosting)`)
+- **Response:** public static site URL (project site `https://<owner>.github.io/<repo>/` or user/org root — whichever the repo uses)
+- **Boundary validation:** CI `pnpm check:ci` (or equivalent) and `pnpm build` before upload; artifact non-empty and contains `.nojekyll` (`see D1 (pages deploy)`, `D12 (pages static hosting)`)
+- **Errors:** failed check, wrong `base`, or empty artifact fails the workflow; no client fallback and no SPA history-route rewrite in v1
 
 ## State ownership and lifecycle
 
