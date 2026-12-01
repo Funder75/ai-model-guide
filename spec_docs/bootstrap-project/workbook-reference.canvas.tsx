@@ -1545,7 +1545,7 @@ const DATA: any = {
   ],
 };
 
-type Page = "decide" | "rank";
+type Page = "guide" | "rank";
 type SortKey =
   | "default"
   | "name"
@@ -1813,7 +1813,7 @@ function SkillRow({ skill }: { skill: SkillSuggestion }) {
 
 export default function ModelSelectionWorkbook() {
   const theme = useHostTheme();
-  const [page, setPage] = useCanvasState<Page>("page", "decide");
+  const [page, setPage] = useCanvasState<Page>("page", "guide");
   const [workTypeId, setWorkTypeId] = useCanvasState("workTypeId", DATA.workTypes[0].id);
   const [taskId, setTaskId] = useCanvasState("taskId", DATA.workTypes[0].tasks[0].id);
   const [preferIncluded, setPreferIncluded] = useCanvasState("preferIncluded", false);
@@ -1949,8 +1949,8 @@ export default function ModelSelectionWorkbook() {
           {DATA.assumptions.other} {DATA.assumptions.rules}
         </Text>
         <Row gap={8} wrap>
-          <Pill active={page === "decide"} onClick={() => setPage("decide")}>
-            Decide
+          <Pill active={page === "guide"} onClick={() => setPage("guide")}>
+            Guide
           </Pill>
           <Pill active={page === "rank"} onClick={() => setPage("rank")}>
             Price vs rank
@@ -1958,7 +1958,7 @@ export default function ModelSelectionWorkbook() {
         </Row>
       </Stack>
 
-      {page === "decide" ? (
+      {page === "guide" ? (
         <Stack gap={14}>
           <Callout tone="info" title="How to read this page">
             Left sidebar picks what you are looking up (work type and task)—that is navigation,

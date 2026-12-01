@@ -10,7 +10,7 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this 
 
 - All recommendations and comparison fields live in typed TypeScript modules under `src/features/guide-data/`, statically imported into the Vite bundle; no backend API, no JSON Schema, and no runtime data fetch/load in v1 (`see D6 (typed guide data)`, `D7 (smart-home conventions)`).
 - Completeness that TypeScript can express (non-empty catalogs / Priority order via `NonEmptyArray`, `ModelId` as keyof the catalog, `satisfies` on the catalog export) fails `pnpm check` / `pnpm build` — not visitor empty/error or load UX (`see D5 (no empty data UX)`). Prefer explicit `: Type` elsewhere. Value-level checks (non-empty strings, numeric ranges, uniqueness, date format) are out of scope for v1; optional unit tests later if needed.
-- Session UI state (page, selection, filters, sort) is client-only and not persisted; co-located in feature folders (`decide`, `price-vs-rank`, `shell`).
+- Session UI state (page, selection, filters, sort) is client-only and not persisted; co-located in feature folders (`guide`, `price-vs-rank`, `shell`).
 
 ## Summary of changes
 
@@ -18,7 +18,7 @@ Read **Stack notes for spec docs** in `spec_docs/README.md` before filling this 
 | ----- | ------ | -------- | ---------- |
 | types | Guide catalog, work types, options; `NonEmptyArray` | `src/features/guide-data/types.ts` | no (source in git) |
 | data | Authoritative `guideData` export (`as const` + `satisfies`) | `src/features/guide-data/guide-data.ts` | no (source in git) |
-| decide | Selection + Priority order (one composable) | `src/features/decide/use-decide.ts` | no |
+| guide | Selection + Priority order (one composable) | `src/features/guide/use-guide.ts` | no |
 | price-vs-rank | Value score + filter/sort state | `src/features/price-vs-rank/` | no |
 | shell | Page chrome / help | `src/features/shell/` | no |
 
@@ -55,7 +55,7 @@ export type NonEmptyArray<T> = [T, ...T[]];
 
 export type PoolId = "incl" | "other";
 export type ValueBasis = "intel" | "coding" | "arena";
-export type PageId = "decide" | "rank";
+export type PageId = "guide" | "rank";
 export type PriorityAction = "Pin" | "Auto";
 
 /**
@@ -63,7 +63,7 @@ export type PriorityAction = "Pin" | "Auto";
  * `neonCostFootnote` / `rankSources` with placement-named fields.
  */
 export interface GuideCopy {
-  /** Under Decide “Effort for this work type” — cross-model effort / measured-cost caveats. */
+  /** Under Guide “Effort for this work type” — cross-model effort / measured-cost caveats. */
   effortNote: string;
   /** Under Price vs rank table — data provenance (“Sources: …”). */
   rankSources: string;
@@ -119,7 +119,7 @@ One model in the catalog. **Store sortable numerics** (`intelNum`, `codingNum`, 
 
 **Lands in:** `src/features/guide-data/types.ts` — new
 
-Decide tree. Workbook snapshot `steps` plus any escalate follow-on become a flat `options` list; each option authors `pros` and `cons` (`see R2 (priority order)`, `D8 (priority pros cons)`, `D10 (workbook reference)`).
+Guide tree. Workbook snapshot `steps` plus any escalate follow-on become a flat `options` list; each option authors `pros` and `cons` (`see R2 (priority order)`, `D8 (priority pros cons)`, `D10 (workbook reference)`).
 
 | Field | Type | Required | Validation | Source |
 | ----- | ---- | -------- | ---------- | ------ |
@@ -196,11 +196,11 @@ Header tooltip copy for Price vs rank (`see` J1).
 
 | Name | Lands in | Validates | Mutates |
 | ---- | -------- | --------- | ------- |
-| `buildPriorityOrder` | `src/features/decide/use-decide.ts` (pure helper in-file or exported) | R2 (priority order) | none |
+| `buildPriorityOrder` | `src/features/guide/use-guide.ts` (pure helper in-file or exported) | R2 (priority order) | none |
 | `getValueScore` | `src/features/price-vs-rank/value-score.ts` | R3 (value score) | none |
 | `formatScoreCell` | `src/features/guide-data/format-score.ts` | ModelRow nums → display | none |
-| `selectWorkType` | `src/features/decide/use-decide.ts` | R1 (always selected) | selection state |
-| `setPreferIncluded` | `src/features/decide/use-decide.ts` | R2 (priority order) | prefer flag |
+| `selectWorkType` | `src/features/guide/use-guide.ts` | R1 (always selected) | selection state |
+| `setPreferIncluded` | `src/features/guide/use-guide.ts` | R2 (priority order) | prefer flag |
 | `setPoolFilter` | `src/features/price-vs-rank/use-price-vs-rank.ts` | R4 (pool dim) | filter state |
 | `setShowSkip` | `src/features/price-vs-rank/use-price-vs-rank.ts` | R5 (skip list) | skip flag |
 | `setValueBasis` | `src/features/price-vs-rank/use-price-vs-rank.ts` | R3 (value score) | basis + sort |
@@ -248,10 +248,10 @@ Header tooltip copy for Price vs rank (`see` J1).
 | State | Owner | Load | Refresh | Invalidate | Persisted? |
 | ----- | ----- | ---- | ------- | ---------- | ---------- |
 | `GuideData` | `src/features/guide-data/` › `guideData` | static import (bundled) | rebuild / full page reload of new artifact | — | no (bundled) |
-| `page` | `src/features/shell/` | default `decide` | tab control | — | no |
-| work type / task / prefer | `src/features/decide/use-decide.ts` | first type/task; prefer off | user controls | work-type change resets task | no |
+| `page` | `src/features/shell/` | default `guide` | tab control | — | no |
+| work type / task / prefer | `src/features/guide/use-guide.ts` | first type/task; prefer off | user controls | work-type change resets task | no |
 | pool / skip / basis / sort | `src/features/price-vs-rank/use-price-vs-rank.ts` | all · skip off · intel · Value ↓ | user controls | basis change forces Value ↓ | no |
-| master collapsed | Decide layout | expanded | collapse control | — | no |
+| master collapsed | Guide layout | expanded | collapse control | — | no |
 | help slideover open | `src/features/shell/` | closed | `?` control | — | no |
 
 ## Persistence changes

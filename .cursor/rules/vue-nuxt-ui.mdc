@@ -22,7 +22,7 @@ UI kit is **[Nuxt UI](https://ui.nuxt.com/docs)** (`@nuxt/ui`) on **Vue + Vite**
 
 ## Feature layout
 
-- Decide, Price vs rank, shell chrome, and guide data live under `src/features/<concern>/`.
+- Guide, Price vs rank, shell chrome, and guide data live under `src/features/<concern>/`.
 - Keep the public surface small: header chrome + two primary pages. Do not add a router or extra routes unless the user asks.
 
 ## Documentation (do not guess APIs)

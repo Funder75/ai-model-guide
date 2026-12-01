@@ -65,7 +65,7 @@ Run from the repo root after `pnpm install`.
 
 Conventions are adapted from `smart-home` (root `.cursor/rules/`, `.vscode/`, Biome, strict TS) into this single-package Vue + Vite + Nuxt UI site. Core tooling is already in-repo (`.cursor/rules/`, `.vscode/`, `biome.json`, `tsconfig.json`, pnpm + feature folder skeleton). Remaining Scaffold work is the Vite + Nuxt UI app. Treat the following as binding (`see` bootstrap-project `D7 (smart-home conventions)`):
 
-- **Feature folders:** Organize under `src/features/<concern>/` (advisory: `shell`, `decide`, `price-vs-rank`, `guide-data`). Co-locate SFCs, composables, and pure helpers for one concern. Do not use a primary `src/components/` / `src/composables/` / `src/domain/` taxonomy.
+- **Feature folders:** Organize under `src/features/<concern>/` (advisory: `shell`, `guide`, `price-vs-rank`, `guide-data`). Co-locate SFCs, composables, and pure helpers for one concern. Do not use a primary `src/components/` / `src/composables/` / `src/domain/` taxonomy.
 - **Shallow depth:** Normally no more than two levels inside a feature. Prefer many small focused files over large multipurpose files.
 - **TS modules:** Kebab-case `.ts` filenames. Every new `.ts` file starts with a file-level `/** … */` responsibility header (what it owns / must not do). Prefer functions over classes. Prefer `: Type` annotations; use `satisfies` only when literal inference is required (guide catalog).
 - **Strict TS:** `strict`, `verbatimModuleSyntax`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`; `import type` for type-only imports; no implicit `any`; avoid `as` / `!` unless truly safe.

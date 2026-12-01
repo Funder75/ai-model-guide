@@ -53,11 +53,11 @@ alwaysApply: true
 - Booleans: prefix `is`/`has`/`should` (`isLoading`, `hasError`).
 - Event handlers: prefix `on` (props/emits) or `handle` (local functions).
 - No abbreviations unless domain-standard.
-- TypeScript modules use kebab-case filenames (`use-decide-selection.ts`).
+- TypeScript modules use kebab-case filenames (`use-guide.ts`).
 
 ## Project structure
 
-- Organize under `src/features/<concern>/` (shell, decide, price-vs-rank, guide-data). Never by technical layer alone (`components/`, `composables/`, `domain/` as the primary taxonomy).
+- Organize under `src/features/<concern>/` (shell, guide, price-vs-rank, guide-data). Never by technical layer alone (`components/`, `composables/`, `domain/` as the primary taxonomy).
 - Prefer adding files next to the feature they belong to. Keep folder depth shallow (normally ≤ two levels inside a feature).
 - Co-locate files that change together. Prefer many small focused files over large multipurpose files.
 - Keep the repo root thin (`main.ts` / `App.vue` / styles / env typings once the Vite app exists).
