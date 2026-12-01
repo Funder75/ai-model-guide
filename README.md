@@ -22,7 +22,13 @@ Then open the URL Vite prints (default `http://localhost:5173/ai-model-guide/`).
 - **Price vs rank** — Full-width comparison table. Pool filter dims non-matching rows (leading `·`) instead of hiding them. Skip-list models are omitted until **Show skip list** is on. Value = selected quality ÷ blended list $/1M with a $2 denominator floor; changing Value basis resorts by Value descending. Sort only from column-header clicks (↑/↓ on the active column); header tooltips explain each column.
 - Shell tabs switch Guide ↔ Price vs rank in memory (no router). Help (`?`) opens a page-specific slideover. The header **Updated** stamp comes from `guideData.updated`.
 
-Maintainers edit `src/features/guide-data/guide-data.ts` and run `pnpm check` / `pnpm build` — incomplete catalogs or bad model ids fail typecheck/build rather than shipping empty visitor chrome.
+Maintainers edit `src/features/guide-data/guide-data.ts` and run `pnpm check` / `pnpm build` — incomplete catalogs or bad model ids fail typecheck/build rather than shipping empty visitor chrome. For guided refreshes of prices, ranks, scores, and the `updated` stamp, use the in-repo Cursor skill [`.cursor/skills/update-guide-data/`](./.cursor/skills/update-guide-data/SKILL.md).
+
+## CI and GitHub Pages
+
+On pull requests and pushes to `main`, GitHub Actions runs `pnpm check:ci` and `pnpm build` (see [`.github/workflows/ci-pages.yml`](./.github/workflows/ci-pages.yml)). Pushes to `main` also upload the production `dist/` artifact (including `.nojekyll` from `public/`) and deploy via GitHub Pages from Actions.
+
+Vite `base` is `/ai-model-guide/` for the project Pages URL. Guide ↔ Price vs rank is shell page state only (no history-mode router). Live Pages serving is verified after the bootstrap land onto `main` (phase 5).
 
 ## Scripts
 

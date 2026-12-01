@@ -12,7 +12,17 @@ pnpm install
 - `pnpm check` — Biome lint/format before you push
 - `pnpm build` — production build and TypeScript check (`vue-tsc`)
 
-CI uses `pnpm check:ci` (no write) and `pnpm build`.
+CI uses `pnpm check:ci` (no write) and `pnpm build` on PRs and pushes to `main`. Deploys to GitHub Pages run only from `main` after a green check (see `.github/workflows/ci-pages.yml`).
+
+## Refreshing guide numbers
+
+When updating prices, ranks, scores, or related catalog fields:
+
+1. Follow [`.cursor/skills/update-guide-data/SKILL.md`](./.cursor/skills/update-guide-data/SKILL.md).
+2. Edit `src/features/guide-data/guide-data.ts` and **bump `guideData.updated`** in the same change.
+3. Run `pnpm check` and `pnpm build` before merge.
+
+Do not publish the update skill to the Cursor Marketplace.
 
 ## Conventions
 

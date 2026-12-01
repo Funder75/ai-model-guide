@@ -19,8 +19,8 @@ Phases for [bootstrap-project.spec.md](./bootstrap-project.spec.md).
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
 | **1** | Done | Scaffold app | High | automated | — | — |
 | **2** | Done | Guide UI and data | High | automated | 1 | — |
-| **3** | Started | CI and Pages | Medium | automated | 2 | 4 |
-| **4** | Started | Update skill | Low | automated | 2 | 3 |
+| **3** | Done | CI and Pages | Medium | automated | 2 | 4 |
+| **4** | Done | Update skill | Low | automated | 2 | 3 |
 | **5** | Not started | Land on main | Low | human | 3, 4 | — |
 
 ```mermaid
@@ -287,21 +287,21 @@ flowchart LR
 
 ### Acceptance scenarios
 
-- [ ] **A3.1 — CI checks on main path**
+- [x] **A3.1 — CI checks on main path**
   - Journey: J2 — Maintainer refreshes numbers, step 3
   - Check: automated
   - Given workflow files are present
   - When the implementer validates workflow steps against repo scripts
   - Then PR/`main` paths run Biome (`check:ci`) and build before merge readiness (`G3 (ship open)`)
 
-- [ ] **A3.2 — Pages artifact shape**
+- [x] **A3.2 — Pages artifact shape**
   - Journey: —
   - Check: automated
   - Given a local or CI production build
   - When the deploy artifact is inspected
   - Then it includes `.nojekyll` and asset URLs assume Pre-flight `base` (`R12 (pages static hosting)`)
 
-- [ ] **A3.3 — No history-mode deep routes**
+- [x] **A3.3 — No history-mode deep routes**
   - Journey: —
   - Check: agent
   - Given the shipped app entry
@@ -310,9 +310,9 @@ flowchart LR
 
 ### Done when
 
-- [ ] `pnpm check` and `pnpm build` pass (Medium verify — Project conventions)
-- [ ] Workflow YAML references `pnpm check:ci` and `pnpm build`; artifact step includes `.nojekyll`
-- [ ] Project docs updated per Documenting changes (README CI / Pages notes)
+- [x] `pnpm check` and `pnpm build` pass (Medium verify — Project conventions)
+- [x] Workflow YAML references `pnpm check:ci` and `pnpm build`; artifact step includes `.nojekyll`
+- [x] Project docs updated per Documenting changes (README CI / Pages notes)
 
 ### Gates
 
@@ -326,10 +326,10 @@ flowchart LR
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `pnpm check` exit 0; `pnpm build` exit 0 (`vite build` + `vue-tsc --noEmit`). **A3.1:** `.github/workflows/ci-pages.yml` — `on.pull_request` + `on.push` to `main`; check job runs `pnpm check:ci` then `pnpm build`; deploy job only on push to `main` after check (`upload-pages-artifact` path `dist` → `deploy-pages`). Evidence `/opt/cursor/artifacts/a3-a4-evidence.txt`. **A3.2:** `public/.nojekyll` copied into `dist/.nojekyll` by Vite; `dist/index.html` asset URLs use `/ai-model-guide/…`; `vite.config.ts` `base: "/ai-model-guide/"`. Failure modes checked: wrong base (assets would not be under `/ai-model-guide/`); missing `.nojekyll` (present in artifact). **A3.3:** no `vue-router` / `createWebHistory` / `createRouter` / `404.html` under `src/` or `package.json`; shell `page` is `ref<PageId>("guide")` in `src/features/shell/AppShell.vue` (Guide | rank tabs only).
+- Deviations: Single combined workflow `ci-pages.yml` (check on PR/`main`, deploy on `main`) instead of separate CI and deploy workflow files. `.nojekyll` via Vite `public/` rather than a post-build shell step.
+- Follow-ups: Phase 5 squash-merge + live Pages cutover / README public URL. Phase 4 update skill (same unit).
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 4 — Update skill
@@ -366,7 +366,7 @@ flowchart LR
 
 ### Acceptance scenarios
 
-- [ ] **A4.1 — Skill steers data refresh**
+- [x] **A4.1 — Skill steers data refresh**
   - Journey: J2 — Maintainer refreshes numbers, steps 1–2
   - Check: agent
   - Given the skill file is present
@@ -375,8 +375,8 @@ flowchart LR
 
 ### Done when
 
-- [ ] `pnpm check` passes (Low verify — Project conventions); `pnpm build` still passes after skill docs land
-- [ ] Project docs updated per Documenting changes (README or CONTRIBUTING pointer to the skill)
+- [x] `pnpm check` passes (Low verify — Project conventions); `pnpm build` still passes after skill docs land
+- [x] Project docs updated per Documenting changes (README or CONTRIBUTING pointer to the skill)
 
 ### Gates
 
@@ -389,10 +389,10 @@ flowchart LR
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `pnpm check` exit 0; `pnpm build` exit 0 after skill + docs land. **A4.1:** skill at `.cursor/skills/update-guide-data/SKILL.md` names price fields (`input`/`output`/`priceLabel`), ranks/scores (`intelNum`/`codingNum`/`arenaNum`/`taskCostNum`), requires `guideData.updated` bump in the same change, and steers `pnpm check` + `pnpm build` before merge; explicitly no Marketplace publish. README + CONTRIBUTING point at the skill. Failure mode checked: skill omitting `updated` bump — skill table marks bump as required with prices/ranks/scores. Evidence `/opt/cursor/artifacts/a3-a4-evidence.txt`.
+- Deviations: Skill folder named `update-guide-data` (clearer than literal `update-skill`) under preferred `.cursor/skills/`.
+- Follow-ups: Phase 5 land on main (human squash-merge) — not started in this unit.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 5 — Land on main
