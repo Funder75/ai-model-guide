@@ -10,3 +10,7 @@ dist
 *.log
 .impeccable/critique/
 .impeccable/hook.cache.json
+# Nuxt UI / unplugin generated declarations (written when Vite runs)
+auto-imports.d.ts
+components.d.ts
+.nuxt-ui

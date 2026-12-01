@@ -17,7 +17,7 @@ Phases for [bootstrap-project.spec.md](./bootstrap-project.spec.md).
 
 | Phase | Status | Name | Tier | Close | Depends on | Combinable with |
 | ----- | ---- | ------ | ---- | ----- | ---------- | --------------- |
-| **1** | Not started | Scaffold app | High | automated | — | — |
+| **1** | Done | Scaffold app | High | automated | — | — |
 | **2** | Not started | Guide UI and data | High | automated | 1 | — |
 | **3** | Not started | CI and Pages | Medium | automated | 2 | 4 |
 | **4** | Not started | Update skill | Low | automated | 2 | 3 |
@@ -82,21 +82,21 @@ flowchart LR
 
 ### Acceptance scenarios
 
-- [ ] **A1.1 — App boots locally**
+- [x] **A1.1 — App boots locally**
   - Journey: —
   - Check: agent
   - Given deps and Vite entry are in place
   - When the implementer runs `pnpm dev` and opens the app
   - Then the shell stub mounts without a router or backend
 
-- [ ] **A1.2 — Feature-folder layout holds**
+- [x] **A1.2 — Feature-folder layout holds**
   - Journey: —
   - Check: automated
   - Given Scaffold deliverables land
   - When `pnpm check` and `pnpm build` run
   - Then app code stays under `src/features/<concern>/` with no primary `src/components/` / `composables/` / `domain/` tree (`R10 (conventions first)`)
 
-- [ ] **A1.3 — No client secrets**
+- [x] **A1.3 — No client secrets**
   - Journey: —
   - Check: agent
   - Given the production build output
@@ -105,8 +105,8 @@ flowchart LR
 
 ### Done when
 
-- [ ] `pnpm check` and `pnpm build` pass (Medium verify — Project conventions)
-- [ ] Project docs / code docs updated per Documenting changes (`README.md`, `CONTRIBUTING.md`, `LICENSE`, module headers on new `.ts` files)
+- [x] `pnpm check` and `pnpm build` pass (Medium verify — Project conventions)
+- [x] Project docs / code docs updated per Documenting changes (`README.md`, `CONTRIBUTING.md`, `LICENSE`, module headers on new `.ts` files)
 
 ### Gates
 
@@ -121,10 +121,10 @@ flowchart LR
 
 ### Close-out
 
-- Verified:
-- Deviations:
-- Follow-ups:
-- Blocked:
+- Verified: `pnpm check` exit 0 (Biome, 12 files). `pnpm build` exit 0 (`vite build` → `dist/index.html`, `dist/assets/index-*.js|css`, `Toast-*.js`; then `vue-tsc --noEmit`). **A1.1:** `pnpm dev --host 127.0.0.1 --port 5173` → `http://127.0.0.1:5173/ai-model-guide/`; curl HTML 200 with Vite client + `#app`; fetched `/src/features/shell/ShellStub.vue` render includes title “AI model guide” and “Shell stub” (no browser tool in this session — HTML/module curl only). No `vue-router`. **A1.2:** `src/` thin (`main.ts`, `App.vue`, `main.css`, `env.d.ts`); features under `src/features/{shell,guide,guide-data,price-vs-rank}/`; no `src/components|composables|domain`. **A1.3:** no `.env*`; no `import.meta.env` / `VITE_` / `process.env` in `src/` or `vite.config.ts`; credential-pattern scan of `dist/` → 0 hits (Nuxt UI i18n “Hide password”/“Show password” strings only). Failure modes checked: wrong Pages `base` (would 404 assets — verified Vite prints `/ai-model-guide/`); layer-tree layout (asserted absent); secrets via env/bundle scan.
+- Deviations: Nuxt UI Vite `ui({ router: false })` so `vue-router` is not installed (matches `D2`/`D12`). Added `pnpm-workspace.yaml` with `allowBuilds.vue-demi: true` so pnpm 11 script runs do not fail on ignored transitive `vue-demi` postinstall. `build` runs `vite build && vue-tsc --noEmit` (typecheck after Vite writes Nuxt UI declaration files).
+- Follow-ups: Phase 2 Guide / Price vs rank UI + guide-data. Optional: browser screenshot of shell stub for richer A1.1 evidence.
+- Blocked: —
 - Ran while awaiting: —
 
 ## Phase 2 — Guide UI and data
