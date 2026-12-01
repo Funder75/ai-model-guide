@@ -1,0 +1,34 @@
+---
+description: Vue + Nuxt UI + Tailwind conventions for the guide SPA
+globs: "**/*.{vue,ts,css},**/vite.config.*,**/nuxt.config.*"
+alwaysApply: false
+---
+
+# Vue + Nuxt UI Conventions
+
+UI kit is **[Nuxt UI](https://ui.nuxt.com/docs)** (`@nuxt/ui`) on **Vue + Vite** (not full Nuxt/Nitro unless the user asks). Do **not** add PrimeVue or other commercial UI kits.
+
+## Component usage
+
+- Prefer Nuxt UI components (`UButton`, `UTabs`, `UTable`, `USlideover`, `UTooltip`, `UCollapsible`, etc.) over custom markup for interactive UI.
+- Local app components and views use explicit imports — do not invent a second auto-import scheme for them.
+- Do not invent parallel wrappers around Nuxt UI primitives for a single use case.
+- Wrap the app tree in `UApp` when required for Nuxt UI overlays and shared context.
+
+## Theming and color mode
+
+- Prefer Nuxt UI / VueUse color mode helpers when color mode is in scope — do not hand-roll a custom dark-mode class system.
+- Prefer Tailwind utilities and Nuxt UI semantic tokens (`text-default`, `text-muted`, `bg-default`, `bg-elevated`, `text-highlighted`, etc.) over custom CSS.
+
+## Feature layout
+
+- Guide, Price vs rank, shell chrome, and guide data live under `src/features/<concern>/`.
+- Keep the public surface small: header chrome + two primary pages. Do not add a router or extra routes unless the user asks.
+
+## Documentation (do not guess APIs)
+
+When implementing or customizing Nuxt UI components, look up docs before writing code.
+
+**Preferred:** Nuxt UI MCP tools (`search-components`, `get-component`, `get-component-metadata`, etc.).
+
+**Fallback:** [Nuxt UI docs](https://ui.nuxt.com/docs) and the [Vue installation guide](https://ui.nuxt.com/docs/getting-started/installation/vue).

@@ -1,0 +1,29 @@
+---
+description: When the agent may run git commit/push — default no SCM writes; allows explicit and Cloud Agent SCM work
+alwaysApply: true
+---
+
+# Git commits and pushes
+
+## Default (local Agent)
+
+Do **not** run `git commit`, `git push`, `git commit --amend`, or similar SCM writes unless the user **explicitly** asked for that action in this conversation.
+
+- Leaving work **uncommitted** is correct when the user only asked for edits, specs, plans, or implementation.
+- Do not `git add` solely to commit unless the user asked to commit (staging as part of an explicit commit request is fine).
+
+## When commits and pushes are allowed
+
+Perform git commits, pushes, and PR creation when **any** of the following is true:
+
+1. The user explicitly requests it (e.g. "commit this", "push", "open a PR", "create a pull request").
+2. The user invoked a workflow that **requires** SCM as part of the ask (follow the user's commit/PR rules in the same turn).
+3. **Cloud Agents** (or any remote/autonomous agent session) where the **task or assignment** clearly includes delivering work via git — for example implementing a feature on a branch, committing progress, pushing, or opening/updating a PR. Treat that task description as explicit SCM permission for that session.
+
+If SCM intent is ambiguous, **ask** before committing — except where a Cloud Agent task already states branch/PR delivery; then commit as needed to complete the task.
+
+## What this rule does not do
+
+- It does **not** forbid Cloud Agents from committing when their job is to land changes on a branch or PR.
+- It does **not** change read-only git use (`git status`, `git diff`, `git log`) for investigation.
+- It does **not** block the user from committing manually in the terminal.

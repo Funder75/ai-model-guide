@@ -1,0 +1,16 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+.nuxt
+.output
+*.log
+.impeccable/critique/
+.impeccable/hook.cache.json
+# Nuxt UI / unplugin generated declarations (written when Vite runs)
+auto-imports.d.ts
+components.d.ts
+.nuxt-ui
